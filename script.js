@@ -93,7 +93,7 @@ const RES = {
     "Pratique": [
       ["TP Pickle", "ressources/ds/Guide du stagiaire – TP Module 17 déployer un modèle de prédiction du prix des maisons.pdf", "TP.", "local"],
        ["Sujet test", "ressources/ds/Evaluation_Module17_Projets_DataScientist.pdf", "Sujet test", "local"],
-        ["Laboratoire virtuel", "ressources/ds/Atelier Mme Maouche Meriem · Régression → Production · Module 17.html", "Laboratoire virtuel", "local"],
+        ["Laboratoire virtuel", "ressources/ds/Atelier Mme Maouche Meriem · Régression → Production · Module 17.html", "Laboratoire virtuel", "web"],
     ]
   },
   fs: {
