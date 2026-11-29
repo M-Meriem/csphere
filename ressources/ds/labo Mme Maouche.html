@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labo EXTRA v3 · Dataset, Python & International · Mme Maouche Meriem</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d18;--bg2:#0e1627;--card:#131f36;--card2:#1a2947;--ink:#e8eefb;--mut:#8fa0c0;
+  --line:#24365a;--accent:#ff8a3d;--ok:#3ddc97;--warn:#ffc857;--err:#ff5c7a;
+  --c1:#4da3ff;--c2:#3ddc97;--c3:#b48cff;--c4:#ff9b66;--c5:#ff6fa5;--c6:#5be0d6;
+  --k8s:#326ce5;--docker:#2496ed;--py:#3776ab;--radius:14px;
+}
+@media (prefers-color-scheme:light){
+  :root{--bg:#f1f5fc;--bg2:#e4ecf9;--card:#fff;--card2:#f3f8ff;--ink:#101a30;--mut:#54658a;
+  --line:#cfdaec;--c1:#1d6fa5;--c2:#0b8a6f;--c3:#7a4fc2;--c4:#c2410c;--c5:#c2185b;--c6:#0e7c7b;
+  --k8s:#1e4fc4;--docker:#0e6dc4;--py:#1d5a8a}
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(50,108,229,.18),transparent),
+ radial-gradient(900px 500px at 10% 110%,rgba(36,150,237,.10),transparent),var(--bg);
+ color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.5;min-height:100vh}
+
+header{max-width:1400px;margin:0 auto;padding:22px 20px 6px}
+.kick{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{margin:6px 0 4px;font-size:clamp(21px,3vw,31px);line-height:1.12}
+.sub{color:var(--mut);font-size:14px;margin:0}
+
+/* === NOUVEAU : carte de présentation de Mme Maouche Meriem === */
+.author-card{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(255,138,61,.12),rgba(77,163,255,.08));
+ border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:14px;transition:.3s}
+.author-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.author-card .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--c3));
+ display:grid;place-items:center;font-size:22px;font-weight:700;color:#1a1206;flex:none}
+.author-card .info{flex:1}
+.author-card .name{font-size:15px;font-weight:700;color:var(--ink);margin:0}
+.author-card .role{font-size:12.5px;color:var(--mut);margin:2px 0 0}
+.author-card .role b{color:var(--accent)}
+.author-card .badge{font-size:11px;background:var(--accent);color:#1a1206;padding:3px 9px;border-radius:99px;
+ font-weight:700;letter-spacing:.04em;flex:none}
+
+.hud{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;
+ background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.hud .xp{font-weight:700;color:var(--accent);font-size:14.5px}
+.hud .lvl{font-size:12px;color:var(--mut)}
+.xpbar{flex:1;min-width:160px;height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.xpbar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:.4s}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badge-item{font-size:17px;opacity:.25;transition:.3s;filter:grayscale(1)}
+.badge-item.on{opacity:1;filter:none;transform:scale(1.1)}
+
+main{max-width:1400px;margin:0 auto;padding:16px 20px 80px;display:grid;grid-template-columns:270px 1fr;gap:16px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+nav{display:flex;flex-direction:column;gap:7px;position:sticky;top:12px;height:max-content}
+@media(max-width:1000px){nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.step{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);
+ border-radius:11px;padding:9px 11px;cursor:pointer;transition:.18s;min-width:230px}
+.step:hover{border-color:var(--accent);transform:translateX(2px)}
+.step.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(255,138,61,.25);background:var(--card2)}
+.step .num{width:28px;height:28px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;
+ font-size:12.5px;font-weight:700;color:var(--mut);flex:none;transition:.3s}
+.step.active .num{background:var(--accent);color:#1a1206}
+.step.done .num{background:var(--ok);color:#06281a}
+.step .lbl{font-size:12.5px;font-weight:600;line-height:1.25}
+.step .lbl small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-height:600px}
+.h2{font-size:19px;margin:0 0 4px}
+.lead{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+
+.analogy{background:linear-gradient(135deg,rgba(77,163,255,.12),rgba(61,220,151,.08));
+ border:1px solid var(--line);border-left:4px solid var(--c1);border-radius:10px;padding:11px 13px;margin:0 0 14px;font-size:13px}
+.analogy b{color:var(--c1)}
+.confused{margin:0 0 14px;border:1px dashed var(--line);border-radius:10px;background:var(--bg2)}
+.confused summary{cursor:pointer;padding:9px 13px;font-size:12.5px;font-weight:600;color:var(--warn);list-style:none}
+.confused summary::-webkit-details-marker{display:none}
+.confused summary::before{content:"🤔 ";}
+.confused[open] summary{border-bottom:1px dashed var(--line)}
+.confused .body{padding:11px 13px;font-size:12.5px}
+.confused .body ul{margin:6px 0 0;padding-left:18px}
+.confused .body li{margin:4px 0}
+
+/* Schéma */
+.schema{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 14px;overflow:hidden}
+.schema h5{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.schema svg{display:block;width:100%;height:auto;max-height:300px}
+.schema .node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:.4s}
+.schema .node.on rect{stroke:var(--accent);stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(255,138,61,.5))}
+.schema .node text{fill:var(--ink);font-size:11px;font-weight:600;text-anchor:middle}
+.schema .node .sub{fill:var(--mut);font-size:9px;font-weight:400}
+.schema .link{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:5 4;transition:.4s}
+.schema .link.on{stroke:var(--accent);stroke-dasharray:0;stroke-width:2.4;animation:draw 1.2s ease}
+@keyframes draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+.schema .k8s-zone{fill:none;stroke:var(--k8s);stroke-width:1.5;stroke-dasharray:4 4;opacity:.45}
+.schema .docker-zone{fill:none;stroke:var(--docker);stroke-width:1.5;stroke-dasharray:4 4;opacity:.45}
+.schema .client-zone{fill:none;stroke:var(--c6);stroke-width:1.5;stroke-dasharray:4 4;opacity:.45}
+
+/* Terminal */
+.term{background:#050a14;border:1px solid #1a2740;border-radius:10px;overflow:hidden;margin:10px 0}
+.term .bar{background:#0d1626;padding:6px 12px;font-size:11px;color:#6f7fa0;display:flex;gap:6px;align-items:center}
+.term .bar i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar .tag{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#7d8db3}
+.term pre{margin:0;padding:12px 14px;color:#dbe6ff;font-family:"IBM Plex Mono",monospace;font-size:12.4px;
+ overflow-x:auto;white-space:pre-wrap;min-height:50px;line-height:1.55;max-height:340px}
+.term .k{color:#ff9b66}.term .s{color:#8ee6b8}.term .c{color:#7d8db3}.term .o{color:#febc2e}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.inputbar{display:flex;gap:8px;margin-top:8px}
+.inputbar input{flex:1;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;
+ color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:12.8px}
+.inputbar input:focus{outline:none;border-color:var(--accent)}
+.inputbar .btn{flex:none}
+
+.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:760px){.dashboard{grid-template-columns:1fr}}
+.dash{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dash h5{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.dash.docker h5{color:var(--docker)}
+.dash.k8s h5{color:var(--k8s)}
+.item{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--card);border:1px solid var(--line);
+ border-radius:8px;margin-bottom:6px;font-size:12.5px;font-family:"IBM Plex Mono",monospace;transition:.3s}
+.item .status{width:8px;height:8px;border-radius:50%;background:var(--mut);flex:none}
+.item.running .status{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.item .name{flex:1}
+.item .meta{font-size:10.5px;color:var(--mut)}
+.empty{font-size:12px;color:var(--mut);font-style:italic;padding:6px}
+
+/* VISUALISATION DATASET */
+.viz{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+.viz h5{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;align-items:center}
+.viz h5 span{font-size:10px;color:var(--mut);font-weight:400;text-transform:none;letter-spacing:0}
+.viz svg{display:block;width:100%;height:auto;max-height:320px;background:var(--card);border-radius:8px}
+.viz .axes line{stroke:var(--mut);stroke-width:1}
+.viz .axes text{fill:var(--mut);font-size:10px}
+.viz .grid line{stroke:var(--line);stroke-width:0.5;stroke-dasharray:2 3}
+.viz .point{fill:var(--c1);stroke:var(--card);stroke-width:2;cursor:pointer;transition:.2s}
+.viz .point:hover{fill:var(--accent);r:7}
+.viz .point.predicted{fill:var(--accent);stroke:var(--accent)}
+.viz .regline{stroke:var(--c2);stroke-width:2.5;fill:none;stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawline 1.5s ease forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+.viz .cursorline{stroke:var(--accent);stroke-width:1;stroke-dasharray:4 3;opacity:.6}
+.viz .label{fill:var(--ink);font-size:11px;font-weight:600}
+.viz-controls{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.viz-controls label{font-size:12px;color:var(--mut)}
+.viz-controls input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+.viz-controls .val{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;color:var(--accent);min-width:80px;text-align:right}
+.viz-legend{display:flex;gap:14px;margin-top:8px;font-size:11px;color:var(--mut);flex-wrap:wrap}
+.viz-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.equation{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-top:10px;
+ font-family:"IBM Plex Mono",monospace;font-size:13px;text-align:center}
+.equation b{color:var(--c2)}
+
+/* CODE PYTHON */
+.code-panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.code-head{background:var(--card2);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--line)}
+.code-head .lbl{font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px}
+.code-head .lbl .dot{width:8px;height:8px;border-radius:50%;background:var(--py)}
+.code-head .btn-copy{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:6px;
+ padding:4px 10px;font-size:11px;font-family:inherit;cursor:pointer;transition:.15s}
+.code-head .btn-copy:hover{border-color:var(--accent);color:var(--accent)}
+.code-head .btn-copy.copied{background:var(--ok);color:#06281a;border-color:var(--ok)}
+.code-body{position:relative;max-height:420px;overflow:auto;background:#0a1220;padding:14px 0}
+.code-body pre{margin:0;padding:0 14px;font-family:"IBM Plex Mono",monospace;font-size:12.3px;line-height:1.65;
+ color:#dbe6ff;white-space:pre;overflow-x:auto}
+.code-body .k{color:#ff9b66}.code-body .s{color:#8ee6b8}.code-body .c{color:#6a7a9a}.code-body .n{color:#b48cff}
+.code-body .f{color:#5be0d6}.code-body .o{color:#ffc857}
+.code-body .line-num{display:inline-block;width:32px;color:#3a4a6a;text-align:right;padding-right:12px;user-select:none}
+.code-body .line{display:block;padding:1px 0}
+.code-body .line:hover{background:rgba(255,138,61,.08)}
+
+/* COMPARATIF INTERNATIONAL */
+.intl{background:linear-gradient(135deg,rgba(180,140,255,.10),rgba(91,224,214,.08));
+ border:1px solid var(--line);border-left:4px solid var(--c3);border-radius:12px;padding:14px;margin:14px 0}
+.intl h5{margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:8px;color:var(--c3)}
+.intl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.intl-card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px;transition:.2s}
+.intl-card:hover{border-color:var(--c3);transform:translateY(-2px)}
+.intl-card .country{font-size:11px;font-weight:700;color:var(--c3);letter-spacing:.05em;text-transform:uppercase;
+ display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.intl-card .flag{font-size:16px}
+.intl-card .practice{font-size:12px;font-weight:600;margin-bottom:3px}
+.intl-card .detail{font-size:11.5px;color:var(--mut);line-height:1.4}
+.intl-takeaway{margin-top:10px;padding:9px 12px;background:var(--card);border-radius:8px;
+ font-size:12px;border-left:3px solid var(--ok)}
+.intl-takeaway b{color:var(--ok)}
+
+/* SIMULATEUR CLIENT */
+.client-sim{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:760px){.client-sim{grid-template-columns:1fr}}
+.device{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.device .notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:80px;height:5px;
+ background:var(--line);border-radius:99px}
+.device h6{margin:10px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:center}
+.device .screen{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-height:220px}
+.device .screen h4{margin:0 0 4px;font-size:15px;text-align:center}
+.device .screen p{font-size:11.5px;color:var(--mut);text-align:center;margin:0 0 12px}
+.device label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px}
+.device input[type=range]{width:100%;accent-color:var(--accent)}
+.device .val{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700;color:var(--accent);text-align:center;margin:6px 0}
+.device .result{background:var(--bg2);border:1px dashed var(--line);border-radius:8px;padding:10px;
+ font-family:"IBM Plex Mono",monospace;font-size:12.5px;min-height:60px;margin-top:10px;white-space:pre-wrap}
+.device .result.ok{border-color:var(--ok);background:rgba(61,220,151,.08)}
+.device .result.err{border-color:var(--err);background:rgba(255,92,122,.08)}
+.device .btn{width:100%;margin-top:10px}
+
+.http-panel{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.http-panel h5{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.http-panel pre{background:#050a14;color:#dbe6ff;border-radius:8px;padding:10px;font-family:"IBM Plex Mono",monospace;
+ font-size:12px;overflow-x:auto;margin:6px 0 10px;white-space:pre-wrap;line-height:1.5}
+.http-panel .lbl{font-size:11px;color:var(--mut);font-weight:600}
+
+.btn{background:var(--accent);color:#1a1206;border:none;border-radius:9px;padding:9px 14px;font-weight:700;
+ font-size:12.8px;cursor:pointer;font-family:inherit;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.quiz{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.q{font-size:13.8px;font-weight:600;margin:0 0 8px}
+.answers{display:flex;flex-direction:column;gap:6px}
+.ans{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+ font-size:12.8px;cursor:pointer;color:var(--ink);font-family:inherit;transition:.15s}
+.ans:hover{border-color:var(--accent)}
+.ans.correct{border-color:var(--ok);background:rgba(61,220,151,.12);font-weight:600}
+.ans.wrong{border-color:var(--err);background:rgba(255,92,122,.12)}
+.ans:disabled{cursor:default;opacity:.85}
+.explain{display:none;margin-top:8px;font-size:12.5px;color:var(--mut);border-left:3px solid var(--ok);padding-left:9px}
+.explain.show{display:block}
+
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.progress{height:6px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:14px}
+.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));width:0;transition:.35s}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);
+ padding:9px 16px;border-radius:99px;font-size:12.5px;font-weight:600;opacity:0;transition:.35s;z-index:99;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hintline{font-size:11.5px;color:var(--mut);margin-top:6px}
+.hintline code{background:var(--bg2);padding:1px 5px;border-radius:4px;font-family:"IBM Plex Mono",monospace}
+
+/* === NOUVEAU : pied de page signature === */
+.site-footer{max-width:1400px;margin:0 auto;padding:20px;text-align:center;color:var(--mut);font-size:12px;
+ border-top:1px solid var(--line);margin-top:20px}
+.site-footer b{color:var(--accent);font-weight:700}
+.site-footer .sig{margin-top:6px;font-style:italic;opacity:.8}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kick">Centre d'Excellence Pour l'Économie Numérique · Module 17 · Version EXTRA v3</div>
+  <h1>🏭 Labo EXTRA v3 · Dataset visuel, Python & International</h1>
+  <p class="sub">Graphiques interactifs, code Python commenté, comparatif des bonnes pratiques internationales. Du dataset jusqu'au client final, en passant par Docker et Kubernetes.</p>
+
+  <!-- === NOUVEAU : carte auteure === -->
+  <div class="author-card">
+    <div class="avatar">👩‍🏫</div>
+    <div class="info">
+      <p class="name">Mme Maouche Meriem</p>
+      <p class="role">Conceptrice & formatrice · <b>Centre d'Excellence pour l'Économie Numérique</b></p>
+    </div>
+    <span class="badge">Formatrice</span>
+  </div>
+
+  <div class="hud">
+    <span class="xp" id="xp">0 XP</span>
+    <span class="lvl" id="lvl">Niveau : Curieux</span>
+    <div class="xpbar"><i id="xpfill"></i></div>
+    <div class="badges" id="badges"></div>
+  </div>
+</header>
+
+<main>
+  <nav id="nav"></nav>
+  <section class="stage" id="stage" aria-live="polite"></section>
+</main>
+
+<!-- === NOUVEAU : pied de page signature === -->
+<footer class="site-footer">
+  <p>Labo pédagogique interactif — Module 17 · MLOps, API, Docker & Kubernetes</p>
+  <p class="sig">Conçu et présenté par <b>Mme Maouche Meriem</b> · Centre d'Excellence pour l'Économie Numérique</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   ÉTAT GLOBAL
+   ===================================================================== */
+var ENV = {images:[],containers:[],pods:[],services:[],registry:[],built:false,deployed:false,lastRequest:null};
+var state = {
+  cur:0,
+  done:new Set(JSON.parse(localStorage.getItem("labo_v3_done")||"[]")),
+  answered:JSON.parse(localStorage.getItem("labo_v3_ans")||"{}"),
+  xp:+(localStorage.getItem("labo_v3_xp")||0)
+};
+var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return document.querySelectorAll(s); };
+function save(){
+  localStorage.setItem("labo_v3_done",JSON.stringify(Array.from(state.done)));
+  localStorage.setItem("labo_v3_ans",JSON.stringify(state.answered));
+  localStorage.setItem("labo_v3_xp",state.xp);
+}
+
+/* =====================================================================
+   MODÈLE LINÉAIRE RÉEL
+   ===================================================================== */
+var DATASET = [
+  {surface:50, prix:4200},{surface:65, prix:5100},{surface:80, prix:6300},
+  {surface:95, prix:7400},{surface:110, prix:8600},{surface:120, prix:9200}
+];
+var N = DATASET.length, sumX=0,sumY=0,sumXY=0,sumX2=0;
+for(var i=0;i<N;i++){ var d=DATASET[i]; sumX+=d.surface; sumY+=d.prix; sumXY+=d.surface*d.prix; sumX2+=d.surface*d.surface; }
+var A = (N*sumXY - sumX*sumY) / (N*sumX2 - sumX*sumX);
+var B = (sumY - A*sumX) / N;
+function predict(x){ return A*x + B; }
+
+/* =====================================================================
+   BONNES PRATIQUES INTERNATIONALES
+   ===================================================================== */
+var INTL_PRACTICES = {
+  data: [
+    {flag:"🇺🇸", country:"USA", practice:"Data versioning (DVC)", detail:"Git + DVC pour versionner les datasets comme du code (Google, Netflix)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Data contracts", detail:"Schémas de données stricts (Protobuf) chez Siemens, BMW."},
+    {flag:"🇯🇵", country:"Japon", practice:"Data quality gates", detail:"Contrôles automatiques avant entraînement (Toyota, Sony)."},
+    {flag:"🇰🇷", country:"Corée", practice:"Feature stores", detail:"Features réutilisables (Kakao, Naver) — évite la duplication."}
+  ],
+  train: [
+    {flag:"🇺🇸", country:"USA", practice:"MLflow / W&B", detail:"Tracking des expériences : paramètres, métriques, modèles (Meta, OpenAI)."},
+    {flag:"🇬🇧", country:"Royaume-Uni", practice:"Reproductibilité", detail:"Seeds figées, requirements.txt (DeepMind)."},
+    {flag:"🇫🇷", country:"France", practice:"Validation croisée", detail:"k-fold cross-validation systématique (INRIA, Datadog)."},
+    {flag:"🇸🇪", country:"Suède", practice:"Model cards", detail:"Documenter limites et biais (Spotify, King)."}
+  ],
+  api: [
+    {flag:"🇺🇸", country:"USA", practice:"OpenAPI / Swagger", detail:"Contrat d'API documenté automatiquement (Stripe, Twilio)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Rate limiting", detail:"Quotas par client (Deutsche Telekom, SAP)."},
+    {flag:"🇸🇬", country:"Singapour", practice:"API gateways", detail:"Kong / Apigee devant chaque API (Grab, DBS)."},
+    {flag:"🇨🇦", country:"Canada", practice:"Health checks", detail:"/health, /ready, /live probes (Shopify)."}
+  ],
+  docker: [
+    {flag:"🇺🇸", country:"USA", practice:"Multi-stage builds", detail:"Images slim < 100 Mo (Google, AWS)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Distroless images", detail:"Images sans shell (SAP, Zalando) — surface d'attaque réduite."},
+    {flag:"🇳🇱", country:"Pays-Bas", practice:"Trivy / Grype", detail:"Scan de vulnérabilités à chaque build (Adyen, ING)."},
+    {flag:"🇮🇱", country:"Israël", practice:"SBOM", detail:"Software Bill of Materials (Wiz, Check Point)."}
+  ],
+  run: [
+    {flag:"🇺🇸", country:"USA", practice:"Resource limits", detail:"CPU/RAM plafonnés (--memory, --cpus) — évite les fuites."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Read-only rootfs", detail:"Système de fichiers immuable (SAP)."},
+    {flag:"🇬🇧", country:"Royaume-Uni", practice:"Non-root user", detail:"Conteneur sans privilèges (BBC, Monzo)."},
+    {flag:"🇫🇷", country:"France", practice:"Logs structurés", detail:"JSON logs (Doctolib, Qonto) — exploitables par agrégateurs."}
+  ],
+  registry: [
+    {flag:"🇺🇸", country:"USA", practice:"Image signing", detail:"Cosign / Notary — images signées (Google, Microsoft)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Retention policies", detail:"Nettoyage automatique des vieilles images (SAP)."},
+    {flag:"🇯🇵", country:"Japon", practice:"Mirror registries", detail:"Cache local du registry (Rakuten) — accélère les pulls."},
+    {flag:"🇰🇷", country:"Corée", practice:"Immutable tags", detail:"Tags immuables + digest SHA (Naver)."}
+  ],
+  k8s: [
+    {flag:"🇺🇸", country:"USA", practice:"GitOps (ArgoCD)", detail:"État du cluster = Git (Intuit, Tesla)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Namespaces & quotas", detail:"Isolation par équipe (SAP, Zalando)."},
+    {flag:"🇬🇧", country:"Royaume-Uni", practice:"Network policies", detail:"Zero-trust entre pods (Monzo)."},
+    {flag:"🇫🇷", country:"France", practice:"PodDisruptionBudget", detail:"Garantit la dispo pendant les mises à jour (OVHcloud)."}
+  ],
+  scale: [
+    {flag:"🇺🇸", country:"USA", practice:"HPA + VPA", detail:"Auto-scaling horizontal + vertical (Google, AWS)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Cluster Autoscaler", detail:"Ajout de nœuds selon la charge (SAP)."},
+    {flag:"🇯🇵", country:"Japon", practice:"KEDA (event-driven)", detail:"Scaling basé sur la file de messages (Mercari)."},
+    {flag:"🇨🇦", country:"Canada", practice:"FinOps", detail:"Optimisation des coûts cloud (Shopify, Wealthsimple)."}
+  ],
+  monitor: [
+    {flag:"🇺🇸", country:"USA", practice:"SLO / SLI / SLA", detail:"Objectifs de fiabilité mesurés (Google SRE book)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Prometheus + Grafana", detail:"Stack observabilité standard (SAP, Zalando)."},
+    {flag:"🇬🇧", country:"Royaume-Uni", practice:"Distributed tracing", detail:"OpenTelemetry (BBC, Sky)."},
+    {flag:"🇫🇷", country:"France", practice:"Alerting on-call", detail:"Astreinte 24/7 (Datadog Paris, Doctolib)."}
+  ],
+  client: [
+    {flag:"🇺🇸", country:"USA", practice:"Graceful degradation", detail:"Fallback si l'API est down (Netflix, Amazon)."},
+    {flag:"🇩🇪", country:"Allemagne", practice:"Retry with backoff", detail:"Réessais exponentiels (SAP) — évite les tempêtes."},
+    {flag:"🇯🇵", country:"Japon", practice:"Circuit breaker", detail:"Coupe les appels vers un service en échec (Rakuten)."},
+    {flag:"🇰🇷", country:"Corée", practice:"SDK client", detail:"SDK générés depuis OpenAPI (Kakao)."}
+  ]
+};
+
+/* =====================================================================
+   CODE PYTHON COMPLET
+   ===================================================================== */
+var PYTHON_CODE = {
+  data: `# ============================================
+# data.csv — 6 exemples de logements
+# ============================================
+# surface (m²) | prix (milliers DZD)
+# 50           | 4200
+# 65           | 5100
+# 80           | 6300
+# 95           | 7400
+# 110          | 8600
+# 120          | 9200
+
+import pandas as pd
+
+# 1. Charger les données
+df = pd.read_csv("data.csv")
+print(df.head())
+
+# 2. Séparer X (entrée) et y (sortie)
+X = df[["surface"]]   # DataFrame 2D
+y = df["prix"]        # Series 1D
+
+# 3. Vérifier les statistiques
+print(df.describe())`,
+  train: `# ============================================
+# train.py — Entraîner le modèle
+# ============================================
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+# 1. Charger les données
+df = pd.read_csv("data.csv")
+X = df[["surface"]]
+y = df["prix"]
+
+# 2. Créer le modèle
+model = LinearRegression()
+
+# 3. Entraîner (fit = ajuster aux données)
+model.fit(X, y)
+
+# 4. Afficher les coefficients appris
+print(f"pente    a = {model.coef_[0]:.2f}")
+print(f"ordonnée b = {model.intercept_:.2f}")
+
+# → prix ≈ 71.43 × surface + 428.57`,
+  api: `# ============================================
+# main.py — API FastAPI
+# ============================================
+from fastapi import FastAPI
+from pydantic import BaseModel
+import joblib
+
+app = FastAPI(title="API Prix Immobilier")
+
+# 1. Charger le modèle sérialisé
+model = joblib.load("model.pkl")
+
+# 2. Schéma de la requête (validation auto)
+class Maison(BaseModel):
+    surface: float
+
+# 3. Route de santé (health check)
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+# 4. Route de prédiction
+@app.post("/predict")
+def predict(maison: Maison):
+    prix = model.predict([[maison.surface]])[0]
+    return {
+        "prix": round(float(prix), 2),
+        "devise": "DZD",
+        "surface": maison.surface
+    }
+
+# Lancer : uvicorn main:app --reload --port 8000`,
+  docker: `# ============================================
+# Dockerfile — Image de l'API
+# ============================================
+FROM python:3.11-slim
+
+# 1. Répertoire de travail
+WORKDIR /app
+
+# 2. Copier et installer les dépendances
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 3. Copier le code et le modèle
+COPY main.py model.pkl ./
+
+# 4. Exposer le port
+EXPOSE 8000
+
+# 5. Commande de démarrage
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# ============================================
+# requirements.txt
+# ============================================
+# fastapi==0.109.0
+# uvicorn==0.27.0
+# scikit-learn==1.4.0
+# joblib==1.3.2
+# pydantic==2.5.0`,
+  run: `# ============================================
+# Commandes Docker
+# ============================================
+
+# 1. Construire l'image
+docker build -t mon-api-prix:1.0 .
+
+# 2. Vérifier l'image
+docker images | grep mon-api-prix
+
+# 3. Lancer le conteneur
+docker run -d \\
+  --name api-prix \\
+  -p 8000:8000 \\
+  --memory="512m" \\
+  --cpus="1.0" \\
+  mon-api-prix:1.0
+
+# 4. Vérifier qu'il tourne
+docker ps
+docker logs api-prix
+
+# 5. Tester l'API
+curl http://localhost:8000/health
+curl -X POST http://localhost:8000/predict \\
+  -H "Content-Type: application/json" \\
+  -d '{"surface": 90}'`,
+  registry: `# ============================================
+# Publier l'image au registry
+# ============================================
+
+# 1. Tagger pour le registry
+docker tag mon-api-prix:1.0 \\
+  registry.example.com/equipe/mon-api-prix:1.0
+
+# 2. Se connecter (si registry privé)
+docker login registry.example.com
+
+# 3. Pousser
+docker push \\
+  registry.example.com/equipe/mon-api-prix:1.0
+
+# 4. Vérifier le digest
+docker inspect \\
+  registry.example.com/equipe/mon-api-prix:1.0 \\
+  --format='{{.RepoDigests}}'`,
+  k8s: `# ============================================
+# deployment.yaml — Déploiement K8s
+# ============================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-prix
+  labels:
+    app: api-prix
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: api-prix
+  template:
+    metadata:
+      labels:
+        app: api-prix
+    spec:
+      containers:
+      - name: api
+        image: registry.example.com/equipe/mon-api-prix:1.0
+        ports:
+        - containerPort: 8000
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+
+---
+# service.yaml — Exposer le déploiement
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-prix-service
+spec:
+  selector:
+    app: api-prix
+  ports:
+  - port: 80
+    targetPort: 8000
+  type: LoadBalancer
+
+# kubectl apply -f deployment.yaml`,
+  scale: `# ============================================
+# Scaler le déploiement
+# ============================================
+
+# 1. Scaler manuellement
+kubectl scale deployment api-prix --replicas=4
+
+# 2. Vérifier
+kubectl get pods
+kubectl get deployment api-prix
+
+# 3. Auto-scaling (HPA)
+kubectl autoscale deployment api-prix \\
+  --min=2 --max=10 --cpu-percent=70
+
+# 4. Voir le HPA
+kubectl get hpa`,
+  monitor: `# ============================================
+# Surveiller les pods
+# ============================================
+
+# 1. Logs
+kubectl logs -f deployment/api-prix
+
+# 2. Description détaillée
+kubectl describe pod api-prix-xxxxx
+
+# 3. Métriques CPU/RAM
+kubectl top pods
+kubectl top nodes
+
+# 4. Événements du cluster
+kubectl get events --sort-by='.lastTimestamp'
+
+# 5. Port-forward pour tester
+kubectl port-forward svc/api-prix-service 8080:80
+curl http://localhost:8080/predict -X POST \\
+  -H "Content-Type: application/json" \\
+  -d '{"surface": 90}'`,
+  client: `# ============================================
+# client.py — Utilisation côté client
+# ============================================
+import requests
+
+URL = "https://api.exemple.com/predict"
+
+def estimer_prix(surface):
+    """Envoie une requête POST à l'API et retourne le prix."""
+    try:
+        response = requests.post(
+            URL,
+            json={"surface": surface},
+            headers={"Content-Type": "application/json"},
+            timeout=10  # toujours un timeout !
+        )
+        response.raise_for_status()  # lève si 4xx/5xx
+        data = response.json()
+        return data["prix"], data["devise"]
+    except requests.exceptions.Timeout:
+        return None, "Timeout — réessayez"
+    except requests.exceptions.HTTPError as e:
+        return None, f"Erreur HTTP {e.response.status_code}"
+    except Exception as e:
+        return None, f"Erreur : {e}"
+
+# Test
+prix, devise = estimer_prix(90)
+print(f"Prix estimé : {prix} {devise}")`
+};
+
+/* =====================================================================
+   ÉTAPES — 10 étapes
+   ===================================================================== */
+var BADGES = {data:"📊",train:"📈",api:"🔌",docker:"🐳",run:"▶️",registry:"📦",k8s:"☸️",scale:"⚖️",monitor:"📡",client:"👤"};
+
+var STEPS = [
+  { id:"data", n:"1", title:"Les données", sub:"data.csv · X et Y", color:"var(--c1)", xp:10,
+    lead:"6 exemples de logements : <b>X = surface</b> (m²) et <b>Y = prix</b> (milliers DZD). Le graphique ci-dessous vous montre la relation.",
+    analogy:"<b>Analogie :</b> le carnet de recettes. Chaque ligne = un souvenir (80 m² → 6300).",
+    confused:"<ul><li><b>X</b> = surface (entrée connue). <b>y</b> = prix (à prédire).</li><li>La régression cherche <code>prix = a × surface + b</code>.</li></ul>",
+    schema:{nodes:["data"],links:[]},
+    viz:true,
+    python:"data",
+    intl:"data",
+    task:null,
+    quiz:{ q:"Que représente X sur l'axe horizontal du graphique ?",
+      answers:[
+        {t:"La surface (en m²)", ok:true, why:"Oui : X = entrée, y = sortie à prédire."},
+        {t:"Le prix (en DZD)", ok:false, why:"Non : le prix est Y, sur l'axe vertical."},
+        {t:"Le nom du fichier", ok:false, why:"Non : le fichier est le contenant."}
+      ]}
+  },
+  { id:"train", n:"2", title:"Entraîner le modèle", sub:"scikit-learn", color:"var(--c2)", xp:15,
+    lead:"On crée un <code>LinearRegression</code> et on l'entraîne avec <code>.fit(X, y)</code>. Il apprend la pente a et l'ordonnée b. <b>Cliquez sur « Entraîner » pour voir la droite apparaître.</b>",
+    analogy:"<b>Analogie :</b> un ajusteur qui fait pivoter une règle sur un nuage de points.",
+    confused:"<ul><li><code>fit</code> = « ajuste-toi aux données ».</li><li>Une fois entraîné, le modèle prédit n'importe quelle surface.</li></ul>",
+    schema:{nodes:["data","train"],links:["data-train"]},
+    viz:true,
+    python:"train",
+    intl:"train",
+    task:{ type:"train-viz", label:"Entraîner et voir la droite" },
+    quiz:{ q:"Que fait .fit(X, y) ?",
+      answers:[
+        {t:"Elle entraîne le modèle (apprend a et b)", ok:true, why:"Oui : fit = ajuster le modèle aux données."},
+        {t:"Elle affiche un graphique", ok:false, why:"Non : c'est matplotlib."},
+        {t:"Elle sauvegarde le modèle", ok:false, why:"Non : c'est joblib.dump."}
+      ]}
+  },
+  { id:"api", n:"3", title:"Créer l'API", sub:"FastAPI /predict", color:"var(--c3)", xp:20,
+    lead:"On expose le modèle via FastAPI : <code>GET /health</code> et <code>POST /predict</code>.",
+    analogy:"<b>Analogie :</b> le guichet de la gare. Vous tendez la surface, l'agent renvoie le prix.",
+    confused:"<ul><li><b>API</b> = service qui répond à des demandes.</li><li><b>REST</b> = URL + méthode + JSON.</li><li><b>FastAPI</b> = bibliothèque Python.</li></ul>",
+    schema:{nodes:["train","api"],links:["train-api"]},
+    python:"api",
+    intl:"api",
+    task:{ type:"api", label:"Tester l'API" },
+    quiz:{ q:"Quelle route vérifie que l'API est vivante ?",
+      answers:[
+        {t:"GET /health", ok:true, why:"Oui : health check utilisé par Kubernetes (liveness probe)."},
+        {t:"POST /predict", ok:false, why:"Non : /predict prédit un prix."},
+        {t:"DELETE /model", ok:false, why:"Non : cette route n'existe pas."}
+      ]}
+  },
+  { id:"docker", n:"4", title:"Docker · build", sub:"construire l'image", color:"var(--docker)", xp:20,
+    lead:"On empaquette l'API + le modèle dans une image Docker. Tapez <code>docker build -t mon-api-prix:1.0 .</code>.",
+    analogy:"<b>Analogie :</b> une boîte à lunch isotherme. Tout le nécessaire est dedans.",
+    confused:"<ul><li><b>Dockerfile</b> = la recette.</li><li><b>Image</b> = la boîte fermée.</li><li><b>Conteneur</b> = la boîte ouverte.</li></ul>",
+    schema:{nodes:["api","docker"],links:["api-docker"]},
+    python:"docker",
+    intl:"docker",
+    task:{ type:"docker-build", label:"Terminal Docker", expected:"docker build -t mon-api-prix:1.0 ." },
+    quiz:{ q:"Que fait docker build ?",
+      answers:[
+        {t:"Il construit une image à partir du Dockerfile", ok:true, why:"Oui : build construit, run exécute, push publie."},
+        {t:"Il démarre un conteneur", ok:false, why:"Non : c'est docker run."},
+        {t:"Il envoie l'image au registry", ok:false, why:"Non : c'est docker push."}
+      ]}
+  },
+  { id:"run", n:"5", title:"Docker · run", sub:"lancer un conteneur", color:"var(--docker)", xp:15,
+    lead:"Lancez le conteneur : <code>docker run -d -p 8000:8000 --name api-prix mon-api-prix:1.0</code>.",
+    analogy:"<b>Analogie :</b> ouvrir la boîte à lunch pour se servir.",
+    confused:"<ul><li><code>-d</code> = détaché.</li><li><code>-p 8000:8000</code> = port hôte:port conteneur.</li><li><code>--name</code> = nom du conteneur.</li></ul>",
+    schema:{nodes:["docker"],links:[]},
+    python:"run",
+    intl:"run",
+    task:{ type:"docker-run", label:"Terminal Docker", expected:"docker run -d -p 8000:8000 --name api-prix mon-api-prix:1.0" },
+    quiz:{ q:"Que fait docker run ?",
+      answers:[
+        {t:"Il démarre un conteneur à partir d'une image", ok:true, why:"Oui : run = exécuter l'image."},
+        {t:"Il construit une image", ok:false, why:"Non : c'est build."},
+        {t:"Il supprime une image", ok:false, why:"Non : c'est rmi."}
+      ]}
+  },
+  { id:"registry", n:"6", title:"Registry · push", sub:"docker push", color:"var(--c4)", xp:15,
+    lead:"On publie l'image : <code>docker push registry.example.com/equipe/mon-api-prix:1.0</code>.",
+    analogy:"<b>Analogie :</b> déposer l'appli sur un App Store.",
+    confused:"<ul><li><b>Registry</b> = serveur qui stocke les images.</li><li><b>push</b> = déposer, <b>pull</b> = récupérer.</li></ul>",
+    schema:{nodes:["docker","registry"],links:["docker-registry"]},
+    python:"registry",
+    intl:"registry",
+    task:{ type:"docker-push", label:"Terminal Docker", expected:"docker push registry.example.com/equipe/mon-api-prix:1.0" },
+    quiz:{ q:"Quelle commande envoie une image au registry ?",
+      answers:[
+        {t:"docker push", ok:true, why:"Oui : push dépose, pull récupère."},
+        {t:"docker pull", ok:false, why:"Non : pull récupère."},
+        {t:"docker build", ok:false, why:"Non : build construit."}
+      ]}
+  },
+  { id:"k8s", n:"7", title:"Kubernetes · déployer", sub:"kubectl apply", color:"var(--k8s)", xp:25,
+    lead:"Kubernetes orchestre les conteneurs : il crée des <b>pods</b>. Tapez <code>kubectl apply -f deployment.yaml</code>.",
+    analogy:"<b>Analogie :</b> un chef d'orchestre qui place les musiciens (pods) sur la scène (nœuds).",
+    confused:"<ul><li><b>Pod</b> = plus petite unité K8s.</li><li><b>Deployment</b> = état désiré (ex. 2 réplicas).</li><li><b>Service</b> = point d'entrée réseau stable.</li></ul>",
+    schema:{nodes:["registry","k8s"],links:["registry-k8s"]},
+    python:"k8s",
+    intl:"k8s",
+    task:{ type:"k8s-apply", label:"Terminal Kubernetes", expected:"kubectl apply -f deployment.yaml" },
+    quiz:{ q:"Qu'est-ce qu'un pod Kubernetes ?",
+      answers:[
+        {t:"La plus petite unité déployable, qui contient un ou plusieurs conteneurs", ok:true, why:"Oui : le pod est l'unité de base."},
+        {t:"Une image Docker", ok:false, why:"Non : l'image est le modèle, le pod l'instance."},
+        {t:"Un serveur physique", ok:false, why:"Non : un pod tourne sur un nœud."}
+      ]}
+  },
+  { id:"scale", n:"8", title:"Kubernetes · scaler", sub:"kubectl scale", color:"var(--k8s)", xp:20,
+    lead:"La charge augmente ? <code>kubectl scale deployment api-prix --replicas=4</code>. Kubernetes crée 4 pods.",
+    analogy:"<b>Analogie :</b> embaucher 2 serveurs supplémentaires quand la file s'allonge.",
+    confused:"<ul><li><b>Scaling horizontal</b> = ajouter des pods.</li><li><b>Scaling vertical</b> = plus de CPU/RAM.</li></ul>",
+    schema:{nodes:["k8s"],links:[]},
+    python:"scale",
+    intl:"scale",
+    task:{ type:"k8s-scale", label:"Terminal Kubernetes", expected:"kubectl scale deployment api-prix --replicas=4" },
+    quiz:{ q:"Que fait kubectl scale ?",
+      answers:[
+        {t:"Il change le nombre de réplicas (pods) d'un déploiement", ok:true, why:"Oui : scaling horizontal."},
+        {t:"Il construit une image", ok:false, why:"Non : c'est Docker."},
+        {t:"Il supprime le cluster", ok:false, why:"Non : c'est kubectl delete."}
+      ]}
+  },
+  { id:"monitor", n:"9", title:"Surveillance · MLOps", sub:"logs & métriques", color:"var(--accent)", xp:25,
+    lead:"On surveille les pods : <code>kubectl logs</code>. Si les performances baissent → réentraîner → redéployer.",
+    analogy:"<b>Analogie :</b> le tableau de bord de la voiture.",
+    confused:"<ul><li><b>Logs</b> = journal.</li><li><b>Métriques</b> = chiffres (latence, erreurs).</li><li><b>MLOps</b> = automatiser et surveiller.</li></ul>",
+    schema:{nodes:["k8s","monitor"],links:["k8s-monitor"]},
+    python:"monitor",
+    intl:"monitor",
+    task:{ type:"k8s-logs", label:"Terminal Kubernetes", expected:"kubectl logs api-prix-xxxxx" },
+    quiz:{ q:"Que déclenche la surveillance si les performances baissent ?",
+      answers:[
+        {t:"Un réentraînement du modèle et un redéploiement", ok:true, why:"Oui : boucle MLOps."},
+        {t:"La suppression de l'API", ok:false, why:"Non : on ne supprime pas en prod."},
+        {t:"L'arrêt du registry", ok:false, why:"Non : ce n'est pas concerné."}
+      ]}
+  },
+  { id:"client", n:"10", title:"Le client utilise le modèle", sub:"navigateur & mobile", color:"var(--c6)", xp:30,
+    lead:"Le modèle est en production. Un <b>client final</b> envoie <code>POST /predict</code> et reçoit le prix en JSON. <b>Essayez les deux simulateurs !</b>",
+    analogy:"<b>Analogie :</b> le client au restaurant consulte le menu, passe commande, reçoit son plat, sans voir la cuisine.",
+    confused:"<ul><li><b>Client</b> = navigateur ou app mobile.</li><li>Il envoie une <b>requête HTTP</b> avec la surface.</li><li>L'API renvoie une <b>réponse JSON</b> avec le prix.</li><li>Kubernetes route vers un pod disponible.</li></ul>",
+    schema:{nodes:["client","k8s","pods"],links:["client-k8s","k8s-pods"]},
+    python:"client",
+    intl:"client",
+    task:{ type:"client", label:"Simulateur client" },
+    quiz:{ q:"Que reçoit le client après un POST /predict réussi ?",
+      answers:[
+        {t:"Une réponse JSON contenant le prix prédit (code 200 OK)", ok:true, why:"Oui : l'API renvoie le prix calculé par le modèle."},
+        {t:"Une image Docker", ok:false, why:"Non : l'image reste côté serveur."},
+        {t:"Le code source du modèle", ok:false, why:"Non : le modèle est caché derrière l'API."}
+      ]}
+  }
+];
+
+/* =====================================================================
+   HUD
+   ===================================================================== */
+function levelName(xp){
+  if(xp===0) return "Curieux";
+  if(xp<30) return "Apprenti";
+  if(xp<70) return "Explorateur";
+  if(xp<120) return "Praticien";
+  if(xp<180) return "Ingénieur MLOps";
+  if(xp<230) return "Architecte Cloud";
+  return "Héros de production 🏆";
+}
+function renderHud(){
+  $("#xp").textContent = state.xp + " XP";
+  $("#lvl").textContent = "Niveau : " + levelName(state.xp);
+  var max = STEPS.reduce(function(a,s){ return a+s.xp; },0);
+  $("#xpfill").style.width = Math.min(100,(state.xp/max)*100)+"%";
+  $("#badges").innerHTML = STEPS.map(function(s){
+    return '<span class="badge-item '+(state.done.has(s.id)?"on":"")+'" title="'+s.title+'">'+BADGES[s.id]+'</span>';
+  }).join("");
+}
+function addXp(n){ state.xp+=n; save(); renderHud(); toast("+"+n+" XP ✨"); }
+
+/* =====================================================================
+   NAV
+   ===================================================================== */
+function renderNav(){
+  $("#nav").innerHTML = STEPS.map(function(s,i){
+    var done = state.done.has(s.id);
+    return '<div class="step '+(i===state.cur?"active":"")+' '+(done?"done":"")+'" data-i="'+i+'" role="button" tabindex="0">'+
+      '<span class="num">'+(done?"✓":s.n)+'</span>'+
+      '<span class="lbl">'+s.title+'<small>'+s.sub+'</small></span></div>';
+  }).join("");
+  var steps = $$(".step");
+  for(var i=0;i<steps.length;i++){
+    (function(el){
+      var go = function(){ goStep(+el.dataset.i); };
+      el.addEventListener("click",go);
+      el.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    })(steps[i]);
+  }
+}
+function goStep(i){ state.cur=i; renderNav(); renderStage(); window.scrollTo({top:0,behavior:"smooth"}); }
+
+/* =====================================================================
+   SCHÉMA SVG
+   ===================================================================== */
+var SCHEMA_NODES = {
+  data:{x:30,y:55,w:90,h:42,t:"data.csv",s:"données"},
+  train:{x:140,y:55,w:90,h:42,t:"Entraînement",s:"scikit-learn"},
+  api:{x:250,y:55,w:90,h:42,t:"API",s:"FastAPI"},
+  docker:{x:360,y:55,w:90,h:42,t:"Image Docker",s:"docker build"},
+  registry:{x:470,y:55,w:90,h:42,t:"Registry",s:"docker push"},
+  client:{x:30,y:165,w:90,h:42,t:"Client",s:"navigateur · mobile"},
+  k8s:{x:250,y:165,w:90,h:42,t:"Kubernetes",s:"kubectl apply"},
+  pods:{x:470,y:165,w:90,h:42,t:"Pods ×N",s:"réplicas"},
+  monitor:{x:360,y:165,w:90,h:42,t:"Surveillance",s:"logs · métriques"}
+};
+var SCHEMA_LINKS = {
+  "data-train":"M120,76 H140","train-api":"M230,76 H250","api-docker":"M340,76 H360",
+  "docker-registry":"M450,76 H470","registry-k8s":"M515,97 V165","k8s-pods":"M340,186 H470",
+  "k8s-monitor":"M295,186 H360","client-k8s":"M120,186 H250"
+};
+function renderSchema(s){
+  var onNodes=new Set(s.schema.nodes), onLinks=new Set(s.schema.links);
+  var nodes=Object.keys(SCHEMA_NODES).map(function(k){
+    var n=SCHEMA_NODES[k], on=onNodes.has(k)?" on":"";
+    return '<g class="node'+on+'"><rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="9"/>'+
+      '<text x="'+(n.x+n.w/2)+'" y="'+(n.y+19)+'">'+n.t+'</text>'+
+      '<text class="sub" x="'+(n.x+n.w/2)+'" y="'+(n.y+33)+'">'+n.s+'</text></g>';
+  }).join("");
+  var links=Object.keys(SCHEMA_LINKS).map(function(k){
+    var on=onLinks.has(k)?" on":"";
+    return '<path class="link'+on+'" d="'+SCHEMA_LINKS[k]+'" marker-end="url(#arrow)"/>';
+  }).join("");
+  return '<div class="schema"><h5>Parcours · étape '+s.n+'</h5>'+
+    '<svg viewBox="0 0 600 225" xmlns="http://www.w3.org/2000/svg">'+
+    '<rect class="docker-zone" x="355" y="40" width="210" height="65" rx="10"/>'+
+    '<text x="460" y="54" text-anchor="middle" fill="var(--docker)" font-size="9" font-weight="700">DOCKER</text>'+
+    '<rect class="k8s-zone" x="245" y="150" width="320" height="65" rx="10"/>'+
+    '<text x="405" y="164" text-anchor="middle" fill="var(--k8s)" font-size="9" font-weight="700">KUBERNETES</text>'+
+    '<rect class="client-zone" x="25" y="150" width="100" height="65" rx="10"/>'+
+    '<text x="75" y="164" text-anchor="middle" fill="var(--c6)" font-size="9" font-weight="700">CLIENT</text>'+
+    '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'+
+    '<path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>'+links+nodes+'</svg></div>';
+}
+
+/* =====================================================================
+   VISUALISATION DATASET
+   ===================================================================== */
+function renderViz(s){
+  if(!s.viz) return "";
+  var W=600, H=300, ml=60, mr=30, mt=20, mb=40;
+  var xMin=30, xMax=140, yMin=3500, yMax=10000;
+  function sx(x){ return ml + (x-xMin)/(xMax-xMin)*(W-ml-mr); }
+  function sy(y){ return H-mb - (y-yMin)/(yMax-yMin)*(H-mt-mb); }
+  var grid="";
+  for(var gx=40; gx<=140; gx+=20){
+    grid+='<line x1="'+sx(gx)+'" y1="'+mt+'" x2="'+sx(gx)+'" y2="'+(H-mb)+'" />';
+  }
+  for(var gy=4000; gy<=10000; gy+=1000){
+    grid+='<line x1="'+ml+'" y1="'+sy(gy)+'" x2="'+(W-mr)+'" y2="'+sy(gy)+'" />';
+  }
+  var pts=DATASET.map(function(d,i){
+    return '<circle class="point" cx="'+sx(d.surface)+'" cy="'+sy(d.prix)+'" r="6" data-i="'+i+'"/>';
+  }).join("");
+  var line = '<line class="regline" x1="'+sx(xMin)+'" y1="'+sy(predict(xMin))+'" x2="'+sx(xMax)+'" y2="'+sy(predict(xMax))+'"/>';
+  var xLabels="";
+  for(var xl=40; xl<=140; xl+=20){
+    xLabels+='<text x="'+sx(xl)+'" y="'+(H-mb+16)+'" text-anchor="middle">'+xl+'</text>';
+  }
+  var yLabels="";
+  for(var yl=4000; yl<=10000; yl+=1000){
+    yLabels+='<text x="'+(ml-8)+'" y="'+(sy(yl)+4)+'" text-anchor="end">'+(yl/1000)+'k</text>';
+  }
+  return '<div class="viz"><h5>📊 Dataset · X = surface (m²) · Y = prix (milliers DZD) <span>Survolez les points</span></h5>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+
+    '<g class="grid">'+grid+'</g>'+
+    '<g class="axes">'+
+      '<line x1="'+ml+'" y1="'+(H-mb)+'" x2="'+(W-mr)+'" y2="'+(H-mb)+'"/>'+
+      '<line x1="'+ml+'" y1="'+mt+'" x2="'+ml+'" y2="'+(H-mb)+'"/>'+
+      xLabels+yLabels+
+      '<text x="'+((ml+W-mr)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-weight="600" fill="var(--ink)">Surface (m²)</text>'+
+      '<text x="14" y="'+((mt+H-mb)/2)+'" text-anchor="middle" font-weight="600" fill="var(--ink)" transform="rotate(-90 14 '+((mt+H-mb)/2)+')">Prix (milliers DZD)</text>'+
+    '</g>'+
+    line+pts+
+    '</svg>'+
+    '<div class="viz-legend">'+
+      '<span><i style="background:var(--c1)"></i>Points du dataset</span>'+
+      '<span><i style="background:var(--c2)"></i>Droite de régression</span>'+
+      '<span><i style="background:var(--accent)"></i>Prédiction en temps réel</span>'+
+    '</div>'+
+    '<div class="viz-controls">'+
+      '<label for="viz-x">Surface :</label>'+
+      '<input type="range" id="viz-x" min="30" max="140" value="90">'+
+      '<span class="val" id="viz-x-val">90 m²</span>'+
+      '<span class="val" id="viz-y-val" style="color:var(--c2)">→ '+(predict(90)).toFixed(0)+' DZD</span>'+
+    '</div>'+
+    '<div class="equation">Équation : <b>prix ≈ '+A.toFixed(2)+' × surface + '+B.toFixed(2)+'</b></div>'+
+    '</div>';
+}
+
+function initViz(){
+  var slider=$("#viz-x"); if(!slider) return;
+  var xVal=$("#viz-x-val"), yVal=$("#viz-y-val");
+  var svg=$(".viz svg"); if(!svg) return;
+  var ns="http://www.w3.org/2000/svg";
+  var cursorLine=document.createElementNS(ns,"line");
+  cursorLine.setAttribute("class","cursorline");
+  svg.appendChild(cursorLine);
+  var predPoint=document.createElementNS(ns,"circle");
+  predPoint.setAttribute("class","point predicted");
+  predPoint.setAttribute("r","8");
+  svg.appendChild(predPoint);
+  var W=600,H=300,ml=60,mr=30,mt=20,mb=40;
+  var xMin=30,xMax=140,yMin=3500,yMax=10000;
+  function sx(x){ return ml + (x-xMin)/(xMax-xMin)*(W-ml-mr); }
+  function sy(y){ return H-mb - (y-yMin)/(yMax-yMin)*(H-mt-mb); }
+  function update(){
+    var x=+slider.value;
+    var y=predict(x);
+    xVal.textContent = x+" m²";
+    yVal.textContent = "→ "+y.toFixed(0)+" DZD";
+    cursorLine.setAttribute("x1",sx(x));
+    cursorLine.setAttribute("y1",mt);
+    cursorLine.setAttribute("x2",sx(x));
+    cursorLine.setAttribute("y2",H-mb);
+    predPoint.setAttribute("cx",sx(x));
+    predPoint.setAttribute("cy",sy(y));
+  }
+  slider.oninput=update;
+  update();
+  svg.querySelectorAll(".point:not(.predicted)").forEach(function(p){
+    p.addEventListener("mouseenter",function(){
+      var i=+p.dataset.i, d=DATASET[i];
+      var title=document.createElementNS(ns,"title");
+      title.textContent = "Surface : "+d.surface+" m² · Prix : "+d.prix+" k DZD";
+      p.appendChild(title);
+    });
+  });
+}
+
+/* =====================================================================
+   CODE PYTHON PANEL
+   ===================================================================== */
+function renderPython(s){
+  if(!s.python || !PYTHON_CODE[s.python]) return "";
+  var code = PYTHON_CODE[s.python];
+  var lines = code.split("\n");
+  var html = lines.map(function(l,i){
+    return '<span class="line"><span class="line-num">'+(i+1)+'</span>'+highlightPython(l)+'</span>';
+  }).join("");
+  return '<div class="code-panel"><div class="code-head">'+
+    '<div class="lbl"><span class="dot"></span>🐍 Code Python · '+s.python+'.py</div>'+
+    '<button class="btn-copy" data-code="'+encodeURIComponent(code)+'">📋 Copier</button>'+
+    '</div><div class="code-body"><pre>'+html+'</pre></div></div>';
+}
+function highlightPython(line){
+  if(/^\s*#/.test(line)) return '<span class="c">'+escapeHtml(line)+'</span>';
+  var out = escapeHtml(line);
+  out = out.replace(/(\s#.*)$/,'<span class="c">$1</span>');
+  out = out.replace(/(&quot;.*?&quot;|&#39;[^&#39;]*&#39;)/g,'<span class="s">$1</span>');
+  out = out.replace(/\b(import|from|def|class|return|print|with|as|if|else|elif|for|in|try|except|raise|True|False|None|and|or|not|lambda|pass|while|break|continue|yield|global|nonlocal|assert|del|is)\b/g,'<span class="k">$1</span>');
+  out = out.replace(/\b(\d+\.?\d*)\b/g,'<span class="n">$1</span>');
+  out = out.replace(/([a-zA-Z_][a-zA-Z0-9_]*)\s*\(/g,'<span class="f">$1</span>(');
+  return out;
+}
+
+/* =====================================================================
+   COMPARATIF INTERNATIONAL
+   ===================================================================== */
+function renderIntl(s){
+  if(!s.intl || !INTL_PRACTICES[s.intl]) return "";
+  var practices = INTL_PRACTICES[s.intl];
+  var cards = practices.map(function(p){
+    return '<div class="intl-card">'+
+      '<div class="country"><span class="flag">'+p.flag+'</span>'+p.country+'</div>'+
+      '<div class="practice">'+p.practice+'</div>'+
+      '<div class="detail">'+p.detail+'</div></div>';
+  }).join("");
+  return '<div class="intl"><h5>🌍 Comment font les pays avancés ?</h5>'+
+    '<div class="intl-grid">'+cards+'</div>'+
+    '<div class="intl-takeaway"><b>À retenir :</b> ces pratiques sont des standards dans les grandes entreprises tech. Les adopter dès le début vous rendra opérationnel partout dans le monde.</div>'+
+    '</div>';
+}
+
+/* =====================================================================
+   SCÈNE
+   ===================================================================== */
+function renderStage(){
+  var s = STEPS[state.cur];
+  $("#stage").innerHTML =
+    '<div class="h2" style="border-left:4px solid '+s.color+';padding-left:10px">'+s.n+'. '+s.title+'</div>'+
+    '<p class="lead">'+s.lead+'</p>'+
+    '<div class="analogy">'+s.analogy+'</div>'+
+    '<details class="confused"><summary>Je ne comprends rien, expliquez autrement</summary><div class="body">'+s.confused+'</div></details>'+
+    renderViz(s)+
+    renderSchema(s)+
+    renderPython(s)+
+    renderIntl(s)+
+    renderTask(s)+
+    renderDashboard()+
+    renderQuiz(s)+
+    '<div class="foot">'+
+      '<button class="btn ghost" id="prev" '+(state.cur===0?"disabled":"")+'>← Précédent</button>'+
+      '<button class="btn" id="next" '+(state.cur===STEPS.length-1?"disabled":"")+'>Suivant →</button>'+
+    '</div>'+
+    '<div class="progress"><i id="bar" style="width:'+Math.round((state.done.size/STEPS.length)*100)+'%"></i></div>'+
+    '<div style="font-size:12px;color:var(--mut);margin-top:6px">Étapes validées : '+state.done.size+' / '+STEPS.length+'</div>';
+  $("#prev").onclick = function(){ goStep(Math.max(0,state.cur-1)); };
+  $("#next").onclick = function(){ goStep(Math.min(STEPS.length-1,state.cur+1)); };
+  initViz();
+  bindCopyButtons();
+  bindTask(s);
+  bindQuiz(s);
+}
+
+function bindCopyButtons(){
+  $$(".btn-copy").forEach(function(b){
+    b.onclick = function(){
+      var code = decodeURIComponent(b.dataset.code);
+      navigator.clipboard.writeText(code).then(function(){
+        b.classList.add("copied"); b.textContent = "✓ Copié !";
+        setTimeout(function(){ b.classList.remove("copied"); b.textContent = "📋 Copier"; },1500);
+      }).catch(function(){
+        var ta = document.createElement("textarea"); ta.value = code; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+        b.classList.add("copied"); b.textContent = "✓ Copié !";
+        setTimeout(function(){ b.classList.remove("copied"); b.textContent = "📋 Copier"; },1500);
+      });
+    };
+  });
+}
+
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* =====================================================================
+   TÂCHES
+   ===================================================================== */
+function renderTask(s){
+  if(!s.task) return "";
+  if(s.task.type==="train-viz"){
+    return '<div class="dash" style="margin-top:12px"><h5>⚙️ Entraîner le modèle</h5>'+
+      '<button class="btn" id="btn-task">'+s.task.label+'</button>'+
+      '<div class="item" id="task-out" style="margin-top:8px;display:none"></div></div>';
+  }
+  if(s.task.type==="button"){
+    return '<div class="dash" style="margin-top:12px"><h5>⚙️ Action</h5>'+
+      '<button class="btn" id="btn-task">'+s.task.label+'</button>'+
+      '<div class="item" id="task-out" style="margin-top:8px;display:none"></div></div>';
+  }
+  if(s.task.type==="api"){
+    return '<div class="dash" style="margin-top:12px"><h5>🔌 Tester l\'API</h5>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="btn ghost" id="api-health">GET /health</button>'+
+      '<button class="btn" id="api-predict">POST /predict</button></div>'+
+      '<div class="item" id="task-out" style="margin-top:8px;display:none"></div></div>';
+  }
+  if(s.task.type==="client"){
+    return renderClientSimulator();
+  }
+  return '<div class="dash" style="margin-top:12px"><h5>⌨️ '+s.task.label+'</h5>'+
+    '<div class="inputbar"><input id="cmd-input" placeholder="Tapez la commande…" autocomplete="off">'+
+    '<button class="btn" id="cmd-run">Exécuter</button></div>'+
+    '<div class="hintline">Indice : <code>'+s.task.expected+'</code></div>'+
+    '<div class="term" style="margin-top:8px"><pre id="cmd-out" style="min-height:40px">$ <span class="cursor"></span></pre></div></div>';
+}
+
+/* =====================================================================
+   SIMULATEUR CLIENT
+   ===================================================================== */
+function renderClientSimulator(){
+  return '<div class="client-sim" id="client-sim">'+
+    '<div class="device"><div class="notch"></div><h6>💻 Navigateur web</h6>'+
+      '<div class="screen"><h4>🏠 Estimation de prix</h4><p>Entrez la surface</p>'+
+        '<label>Surface : <span id="web-surface-val">90</span> m²</label>'+
+        '<input type="range" id="web-surface" min="20" max="200" value="90">'+
+        '<div class="val" id="web-price">— DZD</div>'+
+        '<button class="btn" id="web-send">Obtenir mon estimation</button>'+
+        '<div class="result" id="web-result">En attente…</div></div></div>'+
+    '<div class="device"><div class="notch"></div><h6>📱 App mobile</h6>'+
+      '<div class="screen"><h4>📲 Estimation express</h4><p>Glissez pour choisir</p>'+
+        '<label>Surface : <span id="mob-surface-val">120</span> m²</label>'+
+        '<input type="range" id="mob-surface" min="20" max="200" value="120">'+
+        '<div class="val" id="mob-price">— DZD</div>'+
+        '<button class="btn" id="mob-send">Estimer le prix</button>'+
+        '<div class="result" id="mob-result">En attente…</div></div></div>'+
+    '<div style="grid-column:1/-1" class="http-panel" id="http-panel">'+
+      '<h5>🔎 Dernière requête HTTP observée</h5>'+
+      '<div class="lbl">Requête</div><pre id="req-view">Aucune requête pour l\'instant.</pre>'+
+      '<div class="lbl">Réponse</div><pre id="res-view">—</pre></div></div>';
+}
+function initClientSimulator(s){
+  var webSlider=$("#web-surface"), webVal=$("#web-surface-val"), webPrice=$("#web-price"), webResult=$("#web-result");
+  var mobSlider=$("#mob-surface"), mobVal=$("#mob-surface-val"), mobPrice=$("#mob-price"), mobResult=$("#mob-result");
+  function sendRequest(surface, resultEl, priceEl, source){
+    if(!ENV.deployed && ENV.pods.length===0){
+      resultEl.className = "result err";
+      resultEl.textContent = "❌ 503 Service Unavailable\nAucun pod en production. Terminez l'étape 7 (kubectl apply).";
+      toast("⚠ Déployez d'abord sur Kubernetes");
+      return;
+    }
+    var prix = Math.round(predict(surface));
+    var reqJson = 'POST /predict HTTP/1.1\nHost: api.exemple.com\nContent-Type: application/json\n\n{\n  "surface": '+surface+'\n}';
+    var resJson = 'HTTP/1.1 200 OK\nContent-Type: application/json\n\n{\n  "prix": '+prix+',\n  "devise": "DZD",\n  "surface": '+surface+'\n}';
+    $("#req-view").textContent = reqJson;
+    $("#res-view").textContent = resJson;
+    resultEl.className = "result ok";
+    resultEl.textContent = '{"prix": '+prix+', "devise": "DZD"}';
+    priceEl.textContent = prix.toLocaleString("fr-FR") + " DZD";
+    var term = $("#cmd-out");
+    if(term){
+      term.innerHTML = '$ curl -X POST /predict -d \'{"surface": '+surface+'}\'\n<span class="o">→ 200 OK · prix = '+prix+' DZD</span>';
+    }
+    ENV.lastRequest = {source:source, surface:surface, prix:prix};
+    if(ENV.pods.length){
+      var pod = ENV.pods[Math.floor(Math.random()*ENV.pods.length)];
+      var items = $$(".dash.k8s .item");
+      for(var k=0;k<items.length;k++){
+        if(items[k].textContent.indexOf(pod.name)!==-1){
+          items[k].style.background = "rgba(61,220,151,.18)";
+          setTimeout(function(el){ el.style.background = ""; }.bind(null, items[k]), 800);
+          break;
+        }
+      }
+    }
+    toast("✅ Réponse reçue · "+prix+" DZD");
+    checkTaskDone(s);
+  }
+  webSlider.oninput = function(){ webVal.textContent = webSlider.value; };
+  mobSlider.oninput = function(){ mobVal.textContent = mobSlider.value; };
+  $("#web-send").onclick = function(){ sendRequest(+webSlider.value, webResult, webPrice, "navigateur"); };
+  $("#mob-send").onclick = function(){ sendRequest(+mobSlider.value, mobResult, mobPrice, "mobile"); };
+}
+
+function bindTask(s){
+  if(!s.task) return;
+  if(s.task.type==="train-viz"){
+    $("#btn-task").onclick = function(){
+      var regline = $(".viz .regline");
+      if(regline){
+        regline.style.animation = "none";
+        regline.offsetHeight;
+        regline.style.animation = "drawline 1.5s ease forwards";
+      }
+      var out = $("#task-out"); out.style.display="flex"; out.className="item running";
+      out.innerHTML = '<span class="status"></span><span class="name">Modèle entraîné</span><span class="meta">a='+A.toFixed(2)+' b='+B.toFixed(2)+'</span>';
+      toast("Modèle entraîné ! Droite tracée.");
+      checkTaskDone(s);
+    };
+  }
+  if(s.task.type==="button"){
+    $("#btn-task").onclick = function(){
+      var out = $("#task-out"); out.style.display="flex"; out.className="item running";
+      out.innerHTML = '<span class="status"></span><span class="name">Modèle entraîné</span><span class="meta">a='+A.toFixed(2)+' b='+B.toFixed(2)+'</span>';
+      toast("Modèle entraîné !");
+      checkTaskDone(s);
+    };
+  }
+  if(s.task.type==="api"){
+    $("#api-health").onclick = function(){
+      var out = $("#task-out"); out.style.display="flex"; out.className="item running";
+      out.innerHTML = '<span class="status"></span><span class="name">GET /health → 200 OK</span><span class="meta">{"status":"ok"}</span>';
+      checkTaskDone(s);
+    };
+    $("#api-predict").onclick = function(){
+      var out = $("#task-out"); out.style.display="flex"; out.className="item running";
+      out.innerHTML = '<span class="status"></span><span class="name">POST /predict → 200 OK</span><span class="meta">{"prix":'+predict(90).toFixed(0)+'}</span>';
+      checkTaskDone(s);
+    };
+  }
+  if(s.task.type==="client"){ initClientSimulator(s); return; }
+  var input=$("#cmd-input"), run=$("#cmd-run"), out=$("#cmd-out");
+  function execute(){
+    var cmd = input.value.trim();
+    if(!cmd) return;
+    out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="cursor"></span>';
+    input.value = "";
+    if(s.task.type==="docker-build"){
+      if(/^docker build/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n'+
+          '<span class="o">[+] Building 2.4s (10/10) FINISHED</span>\n'+
+          '<span class="o">=> [1/4] FROM python:3.11-slim</span>\n'+
+          '<span class="o">=> [2/4] WORKDIR /app</span>\n'+
+          '<span class="o">=> [3/4] COPY requirements.txt .</span>\n'+
+          '<span class="o">=> [4/4] RUN pip install -r requirements.txt</span>\n'+
+          '<span class="o">=> => naming to docker.io/library/mon-api-prix:1.0</span>\n'+
+          '<span class="o">✔ Image construite : mon-api-prix:1.0 (142 MB)</span>';
+        ENV.images.push({name:"mon-api-prix",tag:"1.0",size:"142 MB"});
+        ENV.built = true; renderDashboard(); toast("Image construite !"); checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : docker build -t mon-api-prix:1.0 .</span>';
+      }
+    }
+    else if(s.task.type==="docker-run"){
+      if(/^docker run/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n'+
+          '<span class="o">✔ Conteneur api-prix démarré sur le port 8000</span>\n'+
+          '<span class="o">→ ID : a1b2c3d4e5f6</span>';
+        ENV.containers.push({id:"a1b2c3d4",image:"mon-api-prix:1.0",status:"running",port:"8000"});
+        renderDashboard(); toast("Conteneur démarré !"); checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : docker run -d -p 8000:8000 --name api-prix mon-api-prix:1.0</span>';
+      }
+    }
+    else if(s.task.type==="docker-push"){
+      if(/^docker push/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n'+
+          '<span class="o">The push refers to repository [registry.example.com/equipe/mon-api-prix]</span>\n'+
+          '<span class="o">✔ 1.0: digest: sha256:abc123... size: 1420</span>';
+        ENV.registry.push({name:"mon-api-prix",tag:"1.0",registry:"registry.example.com/equipe"});
+        renderDashboard(); toast("Image poussée !"); checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : docker push registry.example.com/equipe/mon-api-prix:1.0</span>';
+      }
+    }
+    else if(s.task.type==="k8s-apply"){
+      if(/^kubectl apply/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="o">deployment.apps/api-prix created</span>';
+        for(var k=0;k<2;k++){ ENV.pods.push({name:"api-prix-"+(k+1)+"x9y",image:"mon-api-prix:1.0",status:"running",node:"node-"+(k+1)}); }
+        ENV.deployed = true; renderDashboard(); toast("2 pods créés !"); checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : kubectl apply -f deployment.yaml</span>';
+      }
+    }
+    else if(s.task.type==="k8s-scale"){
+      if(/^kubectl scale/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="o">deployment.apps/api-prix scaled</span>';
+        for(var k=2;k<4;k++){ ENV.pods.push({name:"api-prix-"+(k+1)+"x9y",image:"mon-api-prix:1.0",status:"running",node:"node-"+((k%2)+1)}); }
+        renderDashboard(); toast("4 pods en cours !"); checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : kubectl scale deployment api-prix --replicas=4</span>';
+      }
+    }
+    else if(s.task.type==="k8s-logs"){
+      if(/^kubectl logs/.test(cmd)){
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n'+
+          '<span class="o">INFO:     Started server process [1]</span>\n'+
+          '<span class="o">INFO:     Uvicorn running on http://0.0.0.0:8000</span>\n'+
+          '<span class="o">INFO:     127.0.0.1 - "POST /predict HTTP/1.1" 200 OK</span>';
+        checkTaskDone(s);
+      } else {
+        out.innerHTML = '$ '+escapeHtml(cmd)+'\n<span class="c"># Essayez : kubectl logs api-prix-xxxxx</span>';
+      }
+    }
+  }
+  run.onclick = execute;
+  input.addEventListener("keydown", function(e){ if(e.key==="Enter") execute(); });
+}
+
+function checkTaskDone(s){
+  if(state.answered[s.id]!==undefined && !state.done.has(s.id)){
+    state.done.add(s.id); addXp(s.xp); save(); renderNav();
+    var bar = $("#bar"); if(bar) bar.style.width = Math.round((state.done.size/STEPS.length)*100)+"%";
+    var counter = document.querySelector(".foot + .progress + div");
+    if(counter) counter.textContent = "Étapes validées : "+state.done.size+" / "+STEPS.length;
+    if(state.done.size===STEPS.length) setTimeout(function(){ toast("🏆 Vous êtes en production !"); },800);
+  } else {
+    toast("Bien joué ! Répondez au quiz pour valider l'étape.");
+  }
+}
+
+/* =====================================================================
+   DASHBOARD
+   ===================================================================== */
+function renderDashboard(){
+  var imgs = ENV.images.length ? ENV.images.map(function(i){
+    return '<div class="item running"><span class="status"></span><span class="name">'+i.name+':'+i.tag+'</span><span class="meta">'+i.size+'</span></div>';
+  }).join("") : '<div class="empty">Aucune image pour l\'instant</div>';
+  var conts = ENV.containers.length ? ENV.containers.map(function(c){
+    return '<div class="item running"><span class="status"></span><span class="name">'+c.id+'</span><span class="meta">'+c.image+' · :'+c.port+'</span></div>';
+  }).join("") : '<div class="empty">Aucun conteneur en cours</div>';
+  var pods = ENV.pods.length ? ENV.pods.map(function(p){
+    return '<div class="item running"><span class="status"></span><span class="name">'+p.name+'</span><span class="meta">'+p.node+'</span></div>';
+  }).join("") : '<div class="empty">Aucun pod</div>';
+  var reg = ENV.registry.length ? ENV.registry.map(function(r){
+    return '<div class="item running"><span class="status"></span><span class="name">'+r.name+':'+r.tag+'</span><span class="meta">'+r.registry+'</span></div>';
+  }).join("") : '<div class="empty">Registry vide</div>';
+  var html = '<div class="dashboard" id="dashboard">'+
+    '<div class="dash docker"><h5>🐳 Docker</h5>'+
+    '<div style="font-size:11px;color:var(--mut);margin:4px 0">Images</div>'+imgs+
+    '<div style="font-size:11px;color:var(--mut);margin:8px 0 4px">Conteneurs</div>'+conts+
+    '<div style="font-size:11px;color:var(--mut);margin:8px 0 4px">Registry</div>'+reg+'</div>'+
+    '<div class="dash k8s"><h5>☸️ Kubernetes</h5>'+
+    '<div style="font-size:11px;color:var(--mut);margin:4px 0">Pods</div>'+pods+'</div></div>';
+  var old = $("#dashboard");
+  if(old){ old.outerHTML = html; }
+  else {
+    var foot = $("#stage").querySelector(".foot");
+    if(foot){ foot.insertAdjacentHTML("beforebegin", html); }
+  }
+}
+
+/* =====================================================================
+   QUIZ
+   ===================================================================== */
+function renderQuiz(s){
+  if(!s.quiz) return "";
+  var q = s.quiz;
+  return '<div class="quiz" id="quiz"><p class="q">✅ '+q.q+'</p><div class="answers">'+
+    q.answers.map(function(a,i){ return '<button class="ans" data-i="'+i+'">'+a.t+'</button>'; }).join("")+
+    '</div><div class="explain" id="explain"></div></div>';
+}
+function bindQuiz(s){
+  if(!s.quiz) return;
+  var q = s.quiz;
+  var btns = $$("#quiz .ans");
+  var ex = $("#explain");
+  var prev = state.answered[s.id];
+  if(prev !== undefined){
+    for(var k=0;k<btns.length;k++) btns[k].disabled = true;
+    btns[prev].classList.add(q.answers[prev].ok?"correct":"wrong");
+    if(!q.answers[prev].ok){
+      var good0 = q.answers.findIndex(function(a){ return a.ok; });
+      btns[good0].classList.add("correct");
+    }
+    ex.textContent = q.answers[prev].why; ex.classList.add("show");
+  }
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      b.onclick = function(){
+        var idx = +b.dataset.i;
+        if(state.answered[s.id]!==undefined) return;
+        state.answered[s.id] = idx;
+        for(var j=0;j<btns.length;j++) btns[j].disabled = true;
+        if(q.answers[idx].ok){
+          b.classList.add("correct");
+          if(!state.done.has(s.id)){
+            state.done.add(s.id); addXp(s.xp); save(); renderNav();
+            var bar = $("#bar"); if(bar) bar.style.width = Math.round((state.done.size/STEPS.length)*100)+"%";
+            var counter = document.querySelector(".foot + .progress + div");
+            if(counter) counter.textContent = "Étapes validées : "+state.done.size+" / "+STEPS.length;
+            if(state.done.size===STEPS.length) setTimeout(function(){ toast("🏆 Félicitations, vous êtes un Héros de production !"); },800);
+          }
+        }else{
+          b.classList.add("wrong");
+          var good = q.answers.findIndex(function(a){ return a.ok; });
+          btns[good].classList.add("correct");
+          toast("Pas tout à fait… lisez l'explication");
+        }
+        ex.textContent = q.answers[idx].why; ex.classList.add("show");
+        save();
+      };
+    })(btns[i]);
+  }
+}
+
+/* =====================================================================
+   TOAST + INIT
+   ===================================================================== */
+var toastTimer;
+function toast(msg){
+  var t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); },2400);
+}
+renderHud(); renderNav(); renderStage();
+
+var reset = document.createElement("button");
+reset.textContent = "↺ Réinitialiser";
+reset.className = "btn ghost";
+reset.style.cssText = "position:fixed;bottom:14px;right:14px;font-size:11.5px;padding:7px 12px;opacity:.7;z-index:50";
+reset.onclick = function(){ if(confirm("Effacer votre progression ?")){ localStorage.clear(); location.reload(); } };
+document.body.appendChild(reset);
+</script>
+</body>
+</html>
