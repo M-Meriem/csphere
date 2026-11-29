@@ -157,7 +157,7 @@ const RES = {
     ],
     "Pratique": [
  [" Série des exercices en Algo et C ", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "série des exercices en Algo et C", "local"],
-  ["Laboratoire virtuel", "ressources/ds/labo Mme Maouche.html", "Laboratoire virtuel", "web"],
+  ["Laboratoire virtuel", "ressources/ia/labo Mme Maouche.html", "Laboratoire virtuel", "web"],
     ],
     
   },
