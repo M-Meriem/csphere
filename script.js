@@ -93,7 +93,7 @@ const RES = {
     "Pratique": [
       ["TP Pickle", "ressources/ds/Guide du stagiaire – TP Module 17 déployer un modèle de prédiction du prix des maisons.pdf", "TP.", "local"],
        ["Sujet test", "ressources/ds/Evaluation_Module17_Projets_DataScientist.pdf", "Sujet test", "local"],
-        ["Laboratoire virtuel", "ressources/ds/Atelier Mme Maouche Meriem · Régression → Production · Module 17.html", "Laboratoire virtuel", "web"],
+        ["Laboratoire virtuel", "ressources/ds/labo Mme Maouche.html", "Laboratoire virtuel", "web"],
     ]
   },
   fs: {
@@ -156,7 +156,8 @@ const RES = {
    
     ],
     "Pratique": [
- [" Série des exercices en Algo et C ", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "série des exercices en Algo et C", "local"]
+ [" Série des exercices en Algo et C ", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "série des exercices en Algo et C", "local"],
+  ["Laboratoire virtuel", "ressources/ds/labo Mme Maouche.html", "Laboratoire virtuel", "web"],
     ],
     
   },
