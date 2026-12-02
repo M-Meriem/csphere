@@ -34,7 +34,9 @@ const DATA = {
     news: [
       ["Technique d'expression :Date du test : 18-11-2026,,Observations : un thème :01_CV . 02 Lettre de Motivation. 03 Pitch De Présentation "],
     ["Fondamentaux de la Cybersécurité :Date du test : 18-11-2026,Heure : 11h,Observations : Distribution des thème"],
-    
+
+   [" **Objet : Envoi d des présentations des projets: Bonjour à toutes et à tous,Je vous informe que vous devez envoyer par e-mail les éléments suivants : **La présentation du projet** .Veuillez vous assurer que tous les documents sont complets et clairement identifiés avant leur envoi.**Important :** Un seul envoi par groupe est suffisant, à condition de mentionner tous les membres ayant contribué au projet.Merci de respecter ces consignes. email:maouchemeriem01@gmail.com"],
+
     ]
   },
   ia: {
