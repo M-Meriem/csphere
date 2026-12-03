@@ -1,284 +1,21 @@
 /* ============================================================
-   CSphere — Données, logique et rendu
-   ============================================================
-
-   GUIDE DÉVELOPPEUR : GÉRER LES MODULES D'UNE SPÉCIALITÉ
-   -------------------------------------------------------
-   Chaque spécialité contient  modules: [ ... ].
-   Chaque module est un objet que VOUS nommez librement :
-
-     { name: "Réseaux avancés",   // nom du module (onglet)
-       icon: "🌍",                // emoji (facultatif)
-       cours:      [ ... ],
-       ressources: [ ... ],
-       pratiques:  [ ... ],
-       annonces:   [ ... ] }
-
-   → AJOUTER un module : copiez un bloc { ... } dans modules.
-   → RENOMMER / SUPPRIMER / RÉORDONNER : modifiez, supprimez ou déplacez le bloc.
-   (Les onglets de modules n'apparaissent que s'il y en a 2 ou plus.)
-
-   cours / ressources / pratiques :
-     ["Titre", "chemin ou https://url", "Description", "local" | "web"]
-       local = fichier du dossier ressources/ (téléchargé)
-       web   = ouvert dans un nouvel onglet
-
-   annonces : objets, tous les champs sont facultatifs sauf text ou title :
-     { type: "test",            // info | important | urgent | test | event
-       title: "Titre",
-       date: "24-11-2026", time: "10h", place: "Salle 3",
-       text: "Message (**gras** accepté)",
-       note: "Observation complémentaire",
-       link: "https://...", linkText: "Texte du lien",
-       new: true }              // affiche le badge « Nouveau »
-
-   Ancien format (sections: [...] et modules: ["nom"]) toujours accepté.
+   CSphere — Logique et rendu (ne PAS modifier pour ajouter du contenu :
+   tout le contenu se gère dans data.js)
    ============================================================ */
 
-const DATA = {
-  ds: {
-    name: "Data Science",
-    icon: "📊",
-    desc: "La Data Science (Science des données) est un domaine interdisciplinaire qui combine les statistiques, les mathématiques, la programmation et l'intelligence artificielle afin d'extraire des connaissances pertinentes à partir de grandes quantités de données. Elle permet de transformer des données brutes en informations exploitables, de découvrir des tendances, d'identifier des relations, de réaliser des prédictions et d'accompagner la prise de décision.",
-    modules: [
-      "Déploiement et automatisation des modèles d'apprentissage automatique"
-    ],
-    jobs: ["Data analyst", "Data scientist", "Data engineer"],
-    sections: [
-      {
-        id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: [
-          ["Cours", "ressources/ds/m17 cour.pptx", "Support de cours complet", "local"]
-        ]
-      },
-      {
-        id: "ressources", title: "Ressources", icon: "📎", type: "files",
-        items: [
-          ["Guide API / HTTP", "ressources/ds/Guide_API_Maouche_Meriem.pdf", "Explication des API et méthodes HTTP", "local"],
-          ["Guide Arab", "ressources/ds/m17_explication_simplifiee.pdf", "Explication en arabe du cours", "local"],
-          ["Résumé de cours", "ressources/ds/Déploiement et automatisation des modèles d'apprentissage (1).pdf", "Résumé", "local"],
-          ["Cloud_docker", "ressources/ds/cloud_docker_ihm_client.pdf", "Graphe cloud_docker", "local"],
-          ["Ressources vidéo", "ressources/ds/Fiche ressources vidéo · Module 17 Maouche Meriem.pdf", "Ressources supplémentaires", "local"],
-          ["Load Balancer, Registry d'images, Stockage persistant", "ressources/ds/load_balancer_registry_stockage.pdf", "Ressources supplémentaires", "local"],
-          ["ML méthodes", "ressources/ds/ML Maouche Meriem.jfif", "Ressources supplémentaires ML méthodes", "local"],
-          ["Parcours data scientist", "ressources/ds/data.jpg", "Parcours data scientist", "local"]
-        ]
-      },
-      {
-        id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
-        items: [
-          ["TP Pickle", "ressources/ds/Guide du stagiaire – TP Module 17 déployer un modèle de prédiction du prix des maisons.pdf", "TP", "local"],
-          ["Sujet test", "ressources/ds/Evaluation_Module17_Projets_DataScientist.pdf", "Sujet test", "local"],
-          ["Laboratoire virtuel", "ressources/ds/labo Mme Maouche.html", "Laboratoire virtuel", "web"]
-        ]
-      },
-      {
-        id: "annonces", title: "Annonces", icon: "📢", type: "news",
-        items: [
-          { type: "test", title: "Test du module", date: "24-11-2026", time: "10h", text: "Début des présentations", new: true }
-        ]
-      }
-    ]
-  },
-  fs: {
-    name: "Full Stack Developer",
-    icon: "🌐",
-    desc: "Le Full Stack Development est une spécialité du développement informatique qui englobe la conception et la réalisation d'applications web, aussi bien du côté client (Front-End) que du côté serveur (Back-End). Un développeur Full Stack maîtrise les différentes couches d'une application : l'interface utilisateur, la logique métier, la gestion des données, les API et le déploiement.",
-    modules: [],
-    jobs: ["Développeur front-end", "Développeur back-end", "Développeur full stack"],
-    sections: [
-      {
-        id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: [
-          ["freeCodeCamp", "https://www.freecodecamp.org/", "Parcours web complets et gratuits.", "web"],
-          ["The Odin Project", "https://www.theodinproject.com/", "Cursus full stack avec projets.", "web"]
-        ]
-      },
-      {
-        id: "ressources", title: "Ressources", icon: "📎", type: "files",
-        items: [
-          ["MDN Web Docs", "https://developer.mozilla.org/fr/", "HTML, CSS, JavaScript.", "web"],
-          ["React", "https://react.dev/", "Documentation officielle.", "web"],
-          ["Node.js", "https://nodejs.org/docs/latest/api/", "API Node.js.", "web"],
-          ["Pro Git (français)", "https://git-scm.com/book/fr/v2", "Livre gratuit sur Git.", "web"],
-          ["Cheatsheet HTML/CSS (PDF)", "ressources/fs/cheatsheet-html.pdf", "Mémento HTML5 et CSS3.", "local"]
-        ]
-      },
-      {
-        id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
-        items: [
-          ["Frontend Mentor", "https://www.frontendmentor.io/", "Défis de développement front-end.", "web"],
-          ["TP API REST (PDF)", "ressources/fs/tp-api-rest.pdf", "Énoncé complet du TP Express.", "local"]
-        ]
-      },
-      {
-        id: "annonces", title: "Annonces", icon: "📢", type: "news",
-        items: [
-          ["12 novembre 2026", "Lab : Créer une API REST avec Express"],
-          ["05 novembre 2026", "Séminaire : Composants React"],
-          ["22 octobre 2026", "Lab : Mise en page responsive"]
-        ]
-      }
-    ]
-  },
-  cy: {
-    name: "Cybersécurité",
-    icon: "🔒",
-    desc: "La cybersécurité est un domaine de l'informatique consacré à la protection des systèmes informatiques, des réseaux, des applications et des données contre les cyberattaques, les accès non autorisés, les altérations et les différentes formes de menaces numériques. Elle repose sur un ensemble de techniques, de technologies, de méthodes et de bonnes pratiques permettant de garantir la confidentialité, l'intégrité et la disponibilité des informations.",
-    modules: [
-      {
-        name: "Communication professionnelle", icon: "🗣️",
-        cours: [
-          ["Cours communication FR", "ressources/cy/MC5_Support_de_cours_detaille Maouche Meriem.pdf", "Cours en français", "local"],
-          ["Cours communication AR", "ressources/cy/MC5_Support_de_cours_AR Maouche Meriem.pdf", "Cours en arabe", "local"]
-        ],
-        ressources: [
-          ["Résumé de cours communication", "ressources/cy/Schemas_Communication_Professionnelle.pdf", "Résumé de cours communication", "local"],
-          ["CV – Karim Benali", "ressources/cy/01_CV_Karim_Benali.docx", "CV technicien SOC junior", "local"],
-          ["Lettre de motivation", "ressources/cy/02_Lettre_de_motivation.docx", "Candidature poste technicien SOC junior", "local"],
-          ["Pitch de présentation 30s", "ressources/cy/03_Pitch_de_presentation_30s.docx", "Discours de présentation et structure", "local"],
-          ["Simulation d'entretien d'embauche", "ressources/cy/04_Simulation_entretien_embauche.docx", "Questions/réponses et conseils entretien", "local"],
-          ["Message de remerciement", "ressources/cy/05_Message_de_remerciement.docx", "Modèle de remerciement post-entretien", "local"],
-          ["Note de service – Mots de passe", "ressources/cy/06_Note_de_service.docx", "Politique de mots de passe obligatoire", "local"],
-          ["Rapport d'incident de sécurité", "ressources/cy/07_Rapport_incident.docx", "Rapport tentative d'intrusion 12/09/2026", "local"],
-          ["Compte-rendu de réunion", "ressources/cy/08_Compte_rendu_reunion.docx", "Point hebdomadaire sécurité 15/09/2026", "local"],
-          ["Extrait charte informatique", "ressources/cy/09_Extrait_charte_informatique.docx", "Articles 3 et 5 – confidentialité et accès", "local"]
-        ],
-        pratiques: [],
-        annonces: [
-          { type: "test", title: "Technique d'expression", date: "18-11-2026", text: "Un thème par groupe : **01 CV**, **02 Lettre de motivation**, **03 Pitch de présentation**" }
-        ]
-      },
-      {
-        name: "Fondamentaux de cybersécurité", icon: "🛡️",
-        cours: [
-          ["Cours cybersécurité", "ressources/cy/Cours_Fondamentaux_Cybersecurite_MC6.pptx", "Cours PowerPoint", "local"]
-        ],
-        ressources: [
-          ["Guide en cybersécurité", "ressources/cy/Fondamentaux_Cybersecurite_M.C.6 Maouche Meriem.pdf", "Guide supplémentaire", "local"]
-        ],
-        pratiques: [
-          ["Travaux_de_groupe_Cybersecurite", "ressources/cy/Travaux_de_groupe_Cybersecurite.pdf", "Sujet de test", "local"]
-        ],
-        annonces: [
-          { type: "test", title: "Test — Fondamentaux de la cybersécurité", date: "18-11-2026", time: "11h", text: "Distribution des thèmes." },
-          { type: "important", title: "Envoi des présentations des projets", text: "Bonjour à toutes et à tous, vous devez envoyer par e-mail **la présentation du projet**. Vérifiez que tous les documents sont complets et clairement identifiés.", note: "Un seul envoi par groupe suffit, à condition de mentionner tous les membres ayant contribué.", link: "mailto:maouchemeriem01@gmail.com", linkText: "maouchemeriem01@gmail.com", new: true }
-        ]
-      }
-    ],
-    jobs: ["Analyste SOC", "Pentester", "Responsable sécurité (RSSI)"]
-  },
-  ia: {
-    name: "Intelligence artificielle et Télécommunications",
-    icon: "🤖",
-    desc: "L'association de l'Intelligence Artificielle (IA) et des Télécommunications représente l'un des axes majeurs de l'évolution des technologies numériques. L'intelligence artificielle permet aux systèmes de télécommunications d'analyser de grandes quantités de données, d'automatiser certaines opérations, de prédire les anomalies, d'optimiser les performances des réseaux et d'améliorer l'expérience des utilisateurs. Cette spécialité se situe à l'intersection de plusieurs disciplines : intelligence artificielle, science des données, réseaux informatiques, traitement du signal et systèmes de communication.",
-    modules: [
-      "Programmation algorithmique et programmation en C"
-    ],
-    jobs: ["Ingénieur IA", "Ingénieur ML", "Chercheur en IA"],
-    sections: [
-      {
-        id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: [
-          ["Cours", "ressources/ia/Programmation_Procedurale_Algorithmique_C.pptx", "Cours PowerPoint", "local"],
-          ["Architecture problème somme en C", "ressources/ia/architecteur problem somme en c.png", "Architecture du problème somme en C", "web"],
-          ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"]
-        ]
-      },
-      {
-        id: "ressources", title: "Ressources", icon: "📎", type: "files",
-        items: [
-          ["Guide en algorithmique et programmation en C", "ressources/ia/BTS Guide_Programmation_Procedurale_Algorithmique_C Maouche Meriem.pdf", "Guide supplémentaire", "local"],
-          ["Ressources", "ressources/ia/Capture d'écran 2026-11-15 141011.png", "Plateformes et logiciels", "local"],
-          ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"]
-        ]
-      },
-      {
-        id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
-        items: [
-          ["Série d'exercices Algo et C", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "Série d'exercices en algorithmique et C", "local"],
-          ["Laboratoire virtuel", "ressources/ia/labo Mme Maouche Meriem.html", "Laboratoire virtuel", "web"]
-        ]
-      },
-      {
-        id: "annonces", title: "Annonces", icon: "📢", type: "news",
-        items: [
-          ["Date du test : 23-11-2026, Heure : 13h, Observations : QCM / Questions libres"]
-        ]
-      }
-    ]
-  },
-  cm: {
-    name: "Cloud Computing",
-    icon: "☁️",
-    desc: "Le cloud computing (ou informatique en nuage) désigne la fourniture à la demande de ressources informatiques (serveurs, stockage, bases de données, réseaux, logiciels) via Internet, sur un modèle de paiement à l'usage.",
-    modules: [],
-    jobs: ["Ingénieur cloud", "Chercheur en cloud"],
-    sections: [
-      {
-        id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: []
-      },
-      {
-        id: "ressources", title: "Ressources", icon: "📎", type: "files",
-        items: []
-      },
-      {
-        id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
-        items: []
-      },
-      {
-        id: "annonces", title: "Annonces", icon: "📢", type: "news",
-        items: []
-      }
-    ]
-  },
-  en: {
-    name: "Encadrement & Accompagnement",
-    icon: "🎓",
-    desc: "L'encadrement est un espace d'accompagnement, de partage et de transmission des connaissances. Il vise à guider les étudiants dans leurs parcours académiques et leurs projets pratiques, en les aidant à développer leurs compétences techniques, leur esprit d'analyse et leur autonomie. À travers un accompagnement personnalisé, je les encourage à transformer leurs idées en réalisations concrètes et à relever les défis du monde numérique et technologique.",
-    modules: [],
-    jobs: ["BTS"],
-    sections: [
-      {
-        id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: []
-      },
-      {
-        id: "ressources", title: "Ressources", icon: "📎", type: "files",
-        items: [
-          ["Guide rédaction mémoire BTS", "ressources/en/Guide_Redaction_Memoire_BTS Mme Maouche Meriem.pdf", "Guide rédaction mémoire BTS", "local"],
-          ["Guide rédaction mémoire BTS (arabe)", "ressources/en/Guide_Redaction_Memoire_BTS_Arabe.pdf", "Guide rédaction mémoire BTS en arabe", "local"],
-          ["Template mémoire BTS", "ressources/en/Template_Memoire_BTS Maouche Meriem.docx", "Modèle de mémoire BTS", "local"],
-          ["Guide_Memoire_INSFP_Rahmania", "ressources/en/Guide_Memoire_INSFP_Rahmania.pdf", "Guide mémoire INSFP", "local"]
-        ]
-      },
-      {
-        id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
-        items: []
-      },
-      {
-        id: "annonces", title: "Annonces", icon: "📢", type: "news",
-        items: [
-          ["Date : 16-11-2026 : Début des encadrements"]
-        ]
-      }
-    ]
-  }
-};
-
-/* ---------- Normalisation (accepte aussi l'ancien format) ---------- */
+/* ---------- Normalisation (accepte l'ancien format) ---------- */
 const FIELDS = [
   { key: "cours",      title: "Cours",      icon: "📘" },
   { key: "ressources", title: "Ressources", icon: "📎" },
   { key: "pratiques",  title: "Pratiques",  icon: "🛠️" },
+  { key: "quiz",       title: "Quiz",       icon: "🧠" },
   { key: "annonces",   title: "Annonces",   icon: "📢" }
 ];
+const FILE_KEYS = ["cours", "ressources", "pratiques"];
 
-const slug = s => String(s || "").toLowerCase().normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/* Ancienne annonce ["texte"] ou ["date","texte"] → objet */
 const toNews = n => {
   if (!Array.isArray(n)) return n;
   const o = n.length > 1 ? { date: n[0], text: n[1] } : { text: n[0] };
@@ -290,9 +27,7 @@ const toNews = n => {
   for (const d of Object.values(DATA)) {
     let mods = (d.modules || []).map(m => typeof m === "string" ? { name: m } : m);
     if (!mods.length) mods = [{ name: "" }];
-    for (const s of d.sections || []) {
-      if (!mods[0][s.id]) mods[0][s.id] = s.items;
-    }
+    for (const s of d.sections || []) if (!mods[0][s.id]) mods[0][s.id] = s.items;
     mods.forEach((m, i) => {
       m.id = `${i}-${slug(m.name)}`;
       FIELDS.forEach(f => m[f.key] = m[f.key] || []);
@@ -309,55 +44,68 @@ const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;
 const esc = s => String(s).replace(/[&<>"']/g, c => ESC[c]);
 const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
 const isWeb = url => /^(https?|mailto):/i.test(url);
+const store = {
+  get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const ICONS = { pdf: "📕", pptx: "📙", ppt: "📙", docx: "📘", doc: "📘", xlsx: "📗", png: "🖼️", jpg: "🖼️", jpeg: "🖼️", jfif: "🖼️", html: "🧪", zip: "🗜️" };
+const fileIcon = url => isWeb(url) ? "🔗" : (ICONS[url.split(".").pop().toLowerCase()] || "📄");
 
-/* ---------- Références DOM et état ---------- */
-const tabs = $("tabs");
-const moduleTabs = $("module-tabs");
-const sectionTabs = $("section-tabs");
-const sectionPanel = $("section-panel");
+/* ---------- État ---------- */
+const tabs = $("tabs"), moduleTabs = $("module-tabs"), sectionTabs = $("section-tabs"), sectionPanel = $("section-panel");
+let currentKey = null, currentMod = null, currentField = null;
+const done = new Set(store.get("cs:done", []));
+const rid = (k, m, f, url) => `${k}|${m.id}|${f}|${url}`;
+const curMod = () => DATA[currentKey].modules.find(m => m.id === currentMod);
 
-let currentKey = null;
-let currentMod = null;
-let currentField = null;
+function progress(key, mod) {
+  const all = FILE_KEYS.flatMap(f => mod[f].map(r => rid(key, mod, f, r[1])));
+  const n = all.filter(id => done.has(id)).length;
+  return { n, total: all.length, pct: all.length ? Math.round(n * 100 / all.length) : 0 };
+}
 
-/* ---------- Onglets des spécialités ---------- */
+/* ---------- Thème ---------- */
+const root = document.documentElement;
+const savedTheme = store.get("cs:theme", null);
+if (savedTheme) root.dataset.theme = savedTheme;
+$("theme-btn").addEventListener("click", () => {
+  const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  root.dataset.theme = next; store.set("cs:theme", next);
+});
+
+/* ---------- Navigation ---------- */
 tabs.innerHTML = Object.entries(DATA).map(([key, v]) => `
   <button role="tab" aria-selected="false" data-key="${key}">
     <span class="tab-icon">${v.icon}</span><span>${esc(v.name)}</span>
   </button>`).join("");
 
-tabs.addEventListener("click", e => {
-  const btn = e.target.closest("button[data-key]");
-  if (btn) show(btn.dataset.key);
-});
-moduleTabs.addEventListener("click", e => {
-  const btn = e.target.closest("button[data-mod]");
-  if (btn) showModule(currentKey, btn.dataset.mod, currentField);
-});
-sectionTabs.addEventListener("click", e => {
-  const btn = e.target.closest("button[data-field]");
-  if (btn) showModule(currentKey, currentMod, btn.dataset.field);
-});
+tabs.addEventListener("click", e => { const b = e.target.closest("button[data-key]"); if (b) show(b.dataset.key); });
+moduleTabs.addEventListener("click", e => { const b = e.target.closest("button[data-mod]"); if (b) showModule(currentKey, b.dataset.mod, currentField); });
+sectionTabs.addEventListener("click", e => { const b = e.target.closest("button[data-field]"); if (b) showModule(currentKey, currentMod, b.dataset.field); });
 
-/* ---------- Spécialité ---------- */
-function show(key) {
+function syncURL() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("s", currentKey); u.searchParams.set("m", currentMod); u.searchParams.set("f", currentField);
+    history.replaceState(null, "", u);
+  } catch {}
+}
+
+function show(key, modId, field) {
   const d = DATA[key];
   if (!d) return;
   currentKey = key;
   for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.key === key);
   document.title = `${d.name} — CSphere`;
-
   $("desc").innerHTML = `<h3 class="card-title">${d.icon} ${esc(d.name)}</h3><p>${esc(d.desc)}</p>`;
-
   const named = d.modules.filter(m => m.name);
   $("modules-card").hidden = !named.length;
   $("modules").innerHTML = named.map(m => `<li>${m.icon || "📚"} ${esc(m.name)}</li>`).join("");
   $("jobs").innerHTML = d.jobs.map(j => `<li>${esc(j)}</li>`).join("");
-
-  showModule(key, null, currentField);
+  showModule(key, modId, field || currentField);
 }
 
-/* ---------- Module ---------- */
 function showModule(key, modId, field) {
   const d = DATA[key];
   const mod = d.modules.find(m => m.id === modId) || d.modules[0];
@@ -369,57 +117,84 @@ function showModule(key, modId, field) {
     <button role="tab" aria-selected="${m === mod}" data-mod="${esc(m.id)}">
       <span class="tab-icon">${m.icon || "📚"}</span><span>${esc(m.name)}</span>
     </button>`).join("");
-
   $("content-title").textContent = `— ${d.name}${mod.name ? " › " + mod.name : ""}`;
-
   sectionTabs.innerHTML = FIELDS.map(f => `
     <button role="tab" aria-selected="${f.key === currentField}" data-field="${f.key}">
-      <span class="tab-icon">${f.icon}</span><span>${f.title}</span>
-      <span class="count">${mod[f.key].length}</span>
+      <span class="tab-icon">${f.icon}</span><span>${f.title}</span><span class="count">${mod[f.key].length}</span>
     </button>`).join("");
 
-  const f = FIELDS.find(x => x.key === currentField);
-  const items = mod[f.key];
-  const render = f.key === "annonces" ? renderNews : renderFiles;
+  renderInfo(key, mod);
+  const f = FIELDS.find(x => x.key === currentField), items = mod[f.key];
+  const render = { annonces: renderNews, quiz: renderQuiz }[f.key] || (it => it.map(r => resItem(r, f.key, mod)).join(""));
   sectionPanel.innerHTML = `
     <h3 class="card-title">${f.icon} ${f.title}${mod.name ? ` <span class="muted">· ${esc(mod.name)}</span>` : ""}</h3>
-    ${items.length ? render(items) : `<p class="muted">Aucun contenu pour le moment.</p>`}`;
+    ${items.length ? render(items, mod) : `<p class="muted">Aucun contenu pour le moment.</p>`}`;
+  syncURL();
 }
 
-/* ---------- Rendu : fichiers / liens ---------- */
-function resItem([titre, url, desc, type]) {
-  const local = type === "local";
+/* ---------- Fiche du module : objectifs, progression, collaboration ---------- */
+function renderInfo(key, mod) {
+  const d = DATA[key], p = progress(key, mod), title = mod.name || d.name;
+  const chips = [mod.niveau && `🎯 ${mod.niveau}`, mod.duree && `⏱️ ${mod.duree}`, mod.prerequis && `🔑 Prérequis : ${mod.prerequis}`]
+    .filter(Boolean).map(c => `<span class="news-chip">${esc(c)}</span>`).join("");
+  const mail = `mailto:${CONTACT}?subject=${encodeURIComponent("CSphere — " + d.name + " › " + title)}&body=${encodeURIComponent("Bonjour Madame,\n\nMa question : ")}`;
+  $("module-info").innerHTML = `
+    <div class="mod-top">
+      <h3 class="card-title">${mod.icon || d.icon} ${esc(title)}</h3>
+      <div class="mod-actions">
+        <button type="button" data-act="share">🔗 Partager</button>
+        <a href="${mail}">✉️ Poser une question</a>
+      </div>
+    </div>
+    ${chips ? `<div class="chips">${chips}</div>` : ""}
+    ${mod.objectifs ? `<p class="obj-title">À la fin de ce module, vous serez capable de :</p><ul class="obj">${mod.objectifs.map(o => `<li>${fmt(o)}</li>`).join("")}</ul>` : ""}
+    ${p.total ? `<div class="bar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p.pct}%"></span></div>
+    <p class="muted bar-txt">${p.pct === 100 ? "🎉 " : ""}${p.n}/${p.total} ressources terminées · ${p.pct}%</p>` : ""}`;
+}
+
+$("module-info").addEventListener("click", async e => {
+  const b = e.target.closest("[data-act=share]");
+  if (!b) return;
+  const url = location.href;
+  try { navigator.share ? await navigator.share({ title: document.title, url }) : await navigator.clipboard.writeText(url); b.textContent = "✔ Lien copié"; }
+  catch { b.textContent = "Copiez l'adresse du navigateur"; }
+  setTimeout(() => b.textContent = "🔗 Partager", 2000);
+});
+
+/* ---------- Fichiers / liens + suivi ---------- */
+function resItem([titre, url, desc, type], field, mod) {
+  const local = type === "local", id = rid(currentKey, mod, field, url);
   const href = isWeb(url) ? url : encodePath(url);
   const attrs = local ? `download="${esc(url.split("/").pop())}"` : `target="_blank" rel="noopener noreferrer"`;
   return `
     <div class="res-item ${local ? "local" : "web"}">
-      <a href="${href}" ${attrs}>${esc(titre)} <span class="ext">${local ? "📎" : "↗"}</span></a>
-      <p><span class="tag-type">${local ? "Fichier local" : "Lien web"}</span>${esc(desc || "")}</p>
+      <a href="${href}" ${attrs}>${fileIcon(url)} ${esc(titre)} <span class="ext">${local ? "⬇" : "↗"}</span></a>
+      <p><span class="tag-type">${local ? "Fichier local" : "Lien web"}</span>${esc(desc || "")}
+        <label class="done-lbl"><input type="checkbox" data-done="${esc(id)}" ${done.has(id) ? "checked" : ""}> Terminé</label></p>
     </div>`;
 }
-const renderFiles = items => items.map(resItem).join("");
+sectionPanel.addEventListener("change", e => {
+  const c = e.target.closest("input[data-done]");
+  if (!c) return;
+  c.checked ? done.add(c.dataset.done) : done.delete(c.dataset.done);
+  store.set("cs:done", [...done]);
+  renderInfo(currentKey, curMod());
+});
 
-/* ---------- Rendu : annonces stylées ---------- */
+/* ---------- Annonces ---------- */
 const NEWS_TYPES = {
-  info:      { icon: "ℹ️", label: "Information" },
-  important: { icon: "⚠️", label: "Important" },
-  urgent:    { icon: "🚨", label: "Urgent" },
-  test:      { icon: "📝", label: "Test / Examen" },
-  event:     { icon: "📅", label: "Événement" }
+  info: { icon: "ℹ️", label: "Information" }, important: { icon: "⚠️", label: "Important" },
+  urgent: { icon: "🚨", label: "Urgent" }, test: { icon: "📝", label: "Test / Examen" }, event: { icon: "📅", label: "Événement" }
 };
-
 function newsItem(n, i) {
-  const t = NEWS_TYPES[n.type] ? n.type : "info";
-  const { icon, label } = NEWS_TYPES[t];
+  const t = NEWS_TYPES[n.type] ? n.type : "info", { icon, label } = NEWS_TYPES[t];
   const chips = [n.date && `📅 ${esc(n.date)}`, n.time && `⏰ ${esc(n.time)}`, n.place && `📍 ${esc(n.place)}`]
     .filter(Boolean).map(c => `<span class="news-chip">${c}</span>`).join("");
   return `
     <article class="news-card ${t}" style="animation-delay:${i * 60}ms">
       <div class="news-icon" aria-hidden="true">${icon}</div>
       <div class="news-body">
-        <div class="news-meta">
-          <span class="news-badge">${label}</span>${n.new ? `<span class="news-new">Nouveau</span>` : ""}${chips}
-        </div>
+        <div class="news-meta"><span class="news-badge">${label}</span>${n.new ? `<span class="news-new">Nouveau</span>` : ""}${chips}</div>
         ${n.title ? `<h4>${esc(n.title)}</h4>` : ""}
         ${n.text ? `<p>${fmt(n.text)}</p>` : ""}
         ${n.note ? `<p class="news-note">💬 ${fmt(n.note)}</p>` : ""}
@@ -429,34 +204,87 @@ function newsItem(n, i) {
 }
 const renderNews = items => `<div class="news-feed">${items.map(newsItem).join("")}</div>`;
 
-/* ---------- Démarrage ---------- */
-show("ds");
+/* ---------- Quiz auto-corrigé ---------- */
+const quizKey = () => `cs:quiz:${currentKey}|${currentMod}`;
+function renderQuiz(items) {
+  const best = store.get(quizKey(), null);
+  return `<p class="muted">${best !== null ? `Meilleur score : ${best}/${items.length}` : "Répondez, la correction est immédiate."}</p>
+    ${items.map((q, i) => `
+      <div class="quiz-q" data-i="${i}">
+        <p><strong>${i + 1}. ${fmt(q.q)}</strong></p>
+        ${q.options.map((o, j) => `<button type="button" class="quiz-opt" data-j="${j}">${esc(o)}</button>`).join("")}
+        <p class="quiz-exp" hidden></p>
+      </div>`).join("")}
+    <div class="quiz-score" id="quiz-score" hidden></div>`;
+}
+sectionPanel.addEventListener("click", e => {
+  const retry = e.target.closest("[data-act=retry]");
+  if (retry) return showModule(currentKey, currentMod, "quiz");
+  const o = e.target.closest(".quiz-opt");
+  if (!o) return;
+  const box = o.closest(".quiz-q");
+  if (box.dataset.ok) return;
+  const quiz = curMod().quiz, q = quiz[box.dataset.i], j = +o.dataset.j;
+  box.dataset.ok = j === q.answer ? "1" : "0";
+  box.querySelectorAll(".quiz-opt").forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add("ok"); });
+  if (j !== q.answer) o.classList.add("ko");
+  const exp = box.querySelector(".quiz-exp");
+  exp.hidden = false; exp.innerHTML = `${j === q.answer ? "✅ Bonne réponse." : "❌ Pas tout à fait."} ${fmt(q.explain || "")}`;
+  const boxes = [...sectionPanel.querySelectorAll(".quiz-q")];
+  if (boxes.every(b => b.dataset.ok)) {
+    const score = boxes.filter(b => b.dataset.ok === "1").length;
+    store.set(quizKey(), Math.max(score, store.get(quizKey(), 0)));
+    const s = $("quiz-score");
+    s.hidden = false;
+    s.innerHTML = `<strong>Score : ${score}/${boxes.length}</strong> — ${score === boxes.length ? "🎉 Excellent !" : score >= boxes.length / 2 ? "👍 Bien, revoyez les points manqués." : "📖 Relisez le cours puis réessayez."}
+      <button type="button" data-act="retry">↻ Recommencer</button>`;
+  }
+});
 
-/* ---------- Diagnostic : ouvrir le site avec ?check à la fin de l'adresse ---------- */
+/* ---------- Recherche globale ---------- */
+const searchBox = $("search"), results = $("search-results");
+function runSearch(raw) {
+  const q = norm(raw).trim();
+  if (q.length < 2) { results.hidden = true; return; }
+  const hits = [];
+  for (const [key, d] of Object.entries(DATA)) for (const m of d.modules) for (const f of FIELDS) for (const it of m[f.key]) {
+    const text = f.key === "annonces" ? [it.title, it.text, it.note, it.date].join(" ") : f.key === "quiz" ? it.q : `${it[0]} ${it[2] || ""}`;
+    if (norm(text).includes(q)) hits.push({ key, m, f, label: f.key === "annonces" ? (it.title || it.text) : f.key === "quiz" ? it.q : it[0], where: `${d.name}${m.name ? " › " + m.name : ""} › ${f.title}` });
+  }
+  results.hidden = false;
+  results.innerHTML = hits.length
+    ? hits.slice(0, 12).map(h => `<button type="button" class="hit" data-go="${h.key}|${esc(h.m.id)}|${h.f.key}"><strong>${h.f.icon} ${esc(String(h.label).slice(0, 90))}</strong><small>${esc(h.where)}</small></button>`).join("")
+    : `<p class="muted">Aucun résultat pour « ${esc(raw)} ».</p>`;
+}
+searchBox.addEventListener("input", () => runSearch(searchBox.value));
+results.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  const [k, m, f] = b.dataset.go.split("|");
+  show(k, m, f);
+  $("contenu").scrollIntoView({ behavior: "smooth" });
+});
+
+/* ---------- Démarrage (lit ?s=…&m=…&f=… pour les liens partagés) ---------- */
+const qs = new URLSearchParams(location.search);
+show(DATA[qs.get("s")] ? qs.get("s") : Object.keys(DATA)[0], qs.get("m"), qs.get("f"));
+
+/* ---------- Diagnostic : ?check ---------- */
 async function runCheck() {
   const panel = document.createElement("div");
   panel.style.cssText = "position:fixed;inset:10px;z-index:9999;overflow:auto;background:#fff;color:#000;border:3px solid #1f5fbf;border-radius:12px;padding:16px;font:14px/1.5 monospace";
   panel.innerHTML = "<h3>Diagnostic des ressources…</h3>";
   document.body.appendChild(panel);
-
-  const urls = Object.values(DATA).flatMap(d => d.modules)
-    .flatMap(m => ["cours", "ressources", "pratiques"].flatMap(k => m[k].map(r => r[1])))
-    .filter(u => !isWeb(u));
-
-  const results = await Promise.all(urls.map(async url => {
-    try {
-      const r = await fetch(encodePath(url), { method: "HEAD", cache: "no-store" });
-      return { ok: r.ok, info: r.status, url };
-    } catch { return { ok: false, info: "erreur réseau", url }; }
+  const urls = Object.values(DATA).flatMap(d => d.modules).flatMap(m => FILE_KEYS.flatMap(k => m[k].map(r => r[1]))).filter(u => !isWeb(u));
+  const res = await Promise.all(urls.map(async url => {
+    try { const r = await fetch(encodePath(url), { method: "HEAD", cache: "no-store" }); return { ok: r.ok, info: r.status, url }; }
+    catch { return { ok: false, info: "erreur réseau", url }; }
   }));
-
-  const ko = results.filter(r => !r.ok).length;
+  const ko = res.filter(r => !r.ok).length;
   panel.querySelector("h3").textContent = ko ? `${ko} fichier(s) introuvable(s) (en rouge)` : "Tous les fichiers sont accessibles ✔";
-  results.forEach(({ ok, info, url }) => {
-    const line = document.createElement("div");
-    line.style.color = ok ? "green" : "red";
-    line.textContent = `${ok ? "✔" : "✘"} ${info}  ${url}`;
-    panel.appendChild(line);
+  res.forEach(({ ok, info, url }) => {
+    const l = document.createElement("div"); l.style.color = ok ? "green" : "red";
+    l.textContent = `${ok ? "✔" : "✘"} ${info}  ${url}`; panel.appendChild(l);
   });
 }
 if (location.search.includes("check")) runCheck();

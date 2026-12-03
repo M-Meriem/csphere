@@ -20,6 +20,7 @@
     <small>Mme Maouche Meriem</small>
     <small>Centre d'Excellence pour l'Économie numérique</small>
   </div>
+  <button type="button" id="theme-btn" class="theme-btn" aria-label="Changer de thème">🌓</button>
 </header>
 
 <nav class="site-nav">
@@ -85,7 +86,10 @@
 
   <section id="contenu" class="section">
     <h2>Contenu <small id="content-title" class="muted"></small></h2>
+    <input type="search" id="search" class="search" placeholder="🔍 Rechercher un cours, une ressource, une annonce…" aria-label="Rechercher">
+    <div id="search-results" class="search-results" hidden></div>
     <div class="tabs module-tabs" id="module-tabs" role="tablist" aria-label="Modules" hidden></div>
+    <div class="card" id="module-info"></div>
     <div class="tabs" id="section-tabs" role="tablist"></div>
     <div class="card" id="section-panel"></div>
   </section>
@@ -120,6 +124,7 @@
 
   <p class="footer-copy">© CSphere — Mme Maouche Meriem</p>
 </footer>
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
