@@ -239,7 +239,10 @@ const DATA = {
     sections: [
       {
         id: "cours", title: "Cours", icon: "📘", type: "files",
-        items: []
+        items: [
+          ["Formation_Formateurs_Technicien_Cloud_Slides", "ressources/cm/Formation_Formateurs_Technicien_Cloud_Slides.pptx", "Technicien_Cloud_Slides", "web"],
+          ["Cahier_TP_Technicien_CloudV2", "ressources/cm/Cahier_TP_Technicien_CloudV2.pdf", "Cahier_TP_Technicien_CloudV2", "web"],
+        ]
       },
       {
         id: "ressources", title: "Ressources", icon: "📎", type: "files",
@@ -286,7 +289,8 @@ const DATA = {
         ]
       }
     ]
-  }
+  },
+  
 };
 
 /* E-mail affiché dans « Poser une question » */
