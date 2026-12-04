@@ -203,7 +203,8 @@ const DATA = {
         items: [
           ["Cours", "ressources/ia/Programmation_Procedurale_Algorithmique_C.pptx", "Cours PowerPoint", "local"],
           ["Architecture problème somme en C", "ressources/ia/architecteur problem somme en c.png", "Architecture du problème somme en C", "web"],
-          ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"]
+          ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"],
+          ["Histoire_types_de_variables", "ressources/ia/histoire_types_de_variables.pdf", "histoire_types_de_variables", "web"],
         ]
       },
       {
