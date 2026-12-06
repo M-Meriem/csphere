@@ -183,7 +183,7 @@ const DATA = {
         ],
         annonces: [
           { type: "test", title: "Test — Fondamentaux de la cybersécurité", date: "18-11-2026", time: "11h", text: "Distribution des thèmes." },
-          { type: "important", title: "Envoi des présentations des projets", text: "Bonjour à toutes et à tous, vous devez envoyer par e-mail **la présentation du projet**. Vérifiez que tous les documents sont complets et clairement identifiés.", note: "Un seul envoi par groupe suffit, à condition de mentionner tous les membres ayant contribué.", link: "mailto:maouchemeriem01@gmail.com", linkText: "maouchemeriem01@gmail.com", new: true }
+          { type: "important", title: "Envoi des présentations des projets", text: "Bonjour à toutes et à tous, vous devez envoyer par e-mail **la présentation du projet**. Vérifiez que tous les documents sont complets et clairement identifiés.", note: "Un seul envoi par groupe suffit, à condition de mentionner tous les membres ayant contribué.",date:"Date limite : 9 décembre 2026", link: "mailto:maouchemeriem01@gmail.com", linkText: "maouchemeriem01@gmail.com", new: true }
         ]
       }
     ],
