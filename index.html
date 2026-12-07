@@ -7,6 +7,15 @@
 <title>CSphere</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="style.css">
+<style>
+  .intro-video { display:flex; justify-content:center; padding:16px 12px 0; }
+  .video-wrap { position:relative; width:100%; max-width:420px; }
+  .video-wrap video { display:block; width:100%; height:auto; aspect-ratio:402 / 470; border-radius:16px; background:#000; }
+  .unmute-btn { position:absolute; top:10px; right:10px; padding:8px 14px; border:0; border-radius:999px;
+    background:rgba(0,0,0,.65); color:#fff; font:inherit; font-size:.9rem; cursor:pointer; }
+  .unmute-btn:hover, .unmute-btn:focus-visible { background:rgba(0,0,0,.85); }
+  .unmute-btn[hidden] { display:none; }
+</style>
 </head>
 <body>
 
@@ -30,6 +39,14 @@
 </nav>
 
 <main>
+
+  <section id="intro" class="intro-video" aria-label="Vidéo de présentation">
+    <div class="video-wrap">
+      <video id="intro-video" src="csphere_avatar.mp4" poster="csphere_poster.jpg"
+             playsinline controls preload="auto" aria-label="Présentation de CSphere"></video>
+      <button type="button" id="unmute-btn" class="unmute-btn" hidden>🔊 Activer le son</button>
+    </div>
+  </section>
 
   <section id="accueil" class="section">
     <h2>À propos</h2>
@@ -126,5 +143,39 @@
 </footer>
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script>
+// Lance la vidéo dès l'entrée dans la page
+(function () {
+  var v = document.getElementById('intro-video');
+  var b = document.getElementById('unmute-btn');
+  if (!v) return;
+
+  function unmute() {
+    v.muted = false;
+    v.volume = 1;
+    if (v.paused) { v.play().catch(function () {}); }
+    b.hidden = true;
+    ['pointerdown', 'keydown', 'touchend'].forEach(function (e) {
+      document.removeEventListener(e, unmute);
+    });
+  }
+
+  // 1) essai avec le son
+  v.muted = false;
+  var p = v.play();
+  if (p && p.catch) {
+    p.catch(function () {
+      // 2) le navigateur bloque le son : lecture sans son + bouton
+      v.muted = true;
+      v.play().catch(function () {});
+      b.hidden = false;
+      ['pointerdown', 'keydown', 'touchend'].forEach(function (e) {
+        document.addEventListener(e, unmute, { once: true });
+      });
+    });
+  }
+  b.addEventListener('click', unmute);
+})();
+</script>
 </body>
 </html>
