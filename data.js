@@ -204,6 +204,7 @@ const DATA = {
           ["Cours", "ressources/ia/Programmation_Procedurale_Algorithmique_C.pptx", "Cours PowerPoint", "local"],
            ["Cours", "ressources/ia/Procedural_Programming_C_Explainer_EN.mp4", "Procedural_Programming_C_Explainer_EN", "web"],
               ["Cours", "ressources/ia/Cours_Programmation_Procedurale_Avatar.mp4", "Cours_Programmation_Procedurale_Avatar_fr", "web"],
+              
           ["Architecture problème somme en C", "ressources/ia/architecteur problem somme en c.png", "Architecture du problème somme en C", "web"],
           ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"],
           ["Histoire_types_de_variables", "ressources/ia/histoire_types_de_variables.pdf", "histoire_types_de_variables", "web"],
@@ -214,7 +215,8 @@ const DATA = {
         items: [
           ["Guide en algorithmique et programmation en C", "ressources/ia/BTS Guide_Programmation_Procedurale_Algorithmique_C Maouche Meriem.pdf", "Guide supplémentaire", "local"],
           ["Ressources", "ressources/ia/Capture d'écran 2026-11-15 141011.png", "Plateformes et logiciels", "local"],
-          ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"]
+          ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"],
+           ["ALgoLab", "https://byte-sized-algorithms.vercel.app/#/big-o/1", "Algo Lab", "web"],
         ]
       },
       {
