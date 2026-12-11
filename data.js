@@ -216,14 +216,15 @@ const DATA = {
           ["Guide en algorithmique et programmation en C", "ressources/ia/BTS Guide_Programmation_Procedurale_Algorithmique_C Maouche Meriem.pdf", "Guide supplémentaire", "local"],
           ["Ressources", "ressources/ia/Capture d'écran 2026-11-15 141011.png", "Plateformes et logiciels", "local"],
           ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"],
-           ["ALgoLab", "https://byte-sized-algorithms.vercel.app/#/big-o/1", "Algo Lab", "web"],
+          
         ]
       },
       {
         id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
         items: [
           ["Série d'exercices Algo et C", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "Série d'exercices en algorithmique et C", "local"],
-          ["Laboratoire virtuel", "ressources/ia/labo Mme Maouche Meriem.html", "Laboratoire virtuel", "web"]
+          ["Laboratoire virtuel", "ressources/ia/labo Mme Maouche Meriem.html", "Laboratoire virtuel", "web"],
+           ["ALgoLab", "https://byte-sized-algorithms.vercel.app/#/big-o/1", "Algo Lab", "web"],
         ]
       },
       {
