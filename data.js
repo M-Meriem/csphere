@@ -204,6 +204,7 @@ const DATA = {
           ["Cours", "ressources/ia/Programmation_Procedurale_Algorithmique_C.pptx", "Cours PowerPoint", "local"],
            ["Cours", "ressources/ia/Procedural_Programming_C_Explainer_EN.mp4", "Procedural_Programming_C_Explainer_EN", "web"],
               ["Cours", "ressources/ia/Cours_Programmation_Procedurale_Avatar.mp4", "Cours_Programmation_Procedurale_Avatar_fr", "web"],
+                ["Cours", "ressources/ia/Cours_Algorithmes_BTS_Avatar_3m30.mp4", "Cours_Algorithmes_BTS_Avatar_3m30", "web"],
               
           ["Architecture problème somme en C", "ressources/ia/architecteur problem somme en c.png", "Architecture du problème somme en C", "web"],
           ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"],
