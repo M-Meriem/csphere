@@ -15,6 +15,11 @@
     background:rgba(0,0,0,.65); color:#fff; font:inherit; font-size:.9rem; cursor:pointer; }
   .unmute-btn:hover, .unmute-btn:focus-visible { background:rgba(0,0,0,.85); }
   .unmute-btn[hidden] { display:none; }
+  .harfa summary { cursor:pointer; font-weight:700; }
+  .harfa ul { list-style:none; margin:12px 0 0; padding:0; }
+  .harfa li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px;
+    padding:10px 0; border-top:1px solid rgba(128,128,128,.3); }
+  .harfa a { color:inherit; text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -36,6 +41,7 @@
   <a href="#accueil">Accueil</a>
   <a href="#specialites">Spécialités</a>
   <a href="#contenu">Contenu</a>
+  <a href="#harfa">Harfa Digital</a>
 </nav>
 
 <main>
@@ -111,6 +117,24 @@
     <div class="card" id="section-panel"></div>
   </section>
 
+  <section id="harfa" class="section">
+    <h2>Harfa Digital</h2>
+    <details class="card harfa" id="harfa-list">
+      <summary>🛠️ Voir les skills et leurs ressources</summary>
+      <ul>
+         <li><strong>La création d'un logo sur Canva</strong><a href="C:\Users\USER\Documents\site csphere\ressources\hd\tutoriel_logo_canva_mme_maouche_meriem.mp4" target="_blank" rel="noopener noreferrer">Logo</a></li>
+        <li><strong>Développement web</strong><a href="https://developer.mozilla.org/fr/docs/Web" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><strong>Programmation Python</strong><a href="https://docs.python.org/fr/3/tutorial/" target="_blank" rel="noopener noreferrer">Tutoriel officiel Python</a></li>
+        <li><strong>Bases de données SQL</strong><a href="https://sql.sh/" target="_blank" rel="noopener noreferrer">SQL.sh</a></li>
+        <li><strong>Git et GitHub</strong><a href="https://git-scm.com/book/fr/v2" target="_blank" rel="noopener noreferrer">Livre Pro Git</a></li>
+        <li><strong>Réseaux et cybersécurité</strong><a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco Networking Academy</a></li>
+        <li><strong>Intelligence artificielle</strong><a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">Elements of AI</a></li>
+        <li><strong>Design graphique</strong><a href="https://www.canva.com/design-school/" target="_blank" rel="noopener noreferrer">Canva Design School</a></li>
+        <li><strong>Marketing digital</strong><a href="https://academy.hubspot.com/" target="_blank" rel="noopener noreferrer">HubSpot Academy</a></li>
+      </ul>
+    </details>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -175,6 +199,14 @@
     });
   }
   b.addEventListener('click', unmute);
+})();
+</script>
+<script>
+// Ouvre la liste Harfa Digital depuis le menu
+(function () {
+  var d = document.getElementById('harfa-list');
+  document.querySelector('.site-nav a[href="#harfa"]').addEventListener('click', function () { d.open = true; });
+  if (location.hash === '#harfa') d.open = true;
 })();
 </script>
 </body>
