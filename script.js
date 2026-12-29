@@ -40,8 +40,7 @@ const toNews = n => {
   return o;
 };
 
-(function normalize() {
-  for (const d of Object.values(DATA)) {
+function normalize(d) {
     let mods = (d.modules || []).map(m => typeof m === "string" ? { name: m } : m);
     if (!mods.length) mods = [{ name: "" }];
     for (const s of d.sections || []) if (!mods[0][s.id]) mods[0][s.id] = s.items;
@@ -55,9 +54,9 @@ const toNews = n => {
       });
       m.annonces = m.annonces.map(toNews);
     });
-    d.modules = mods;
-  }
-})();
+  d.modules = mods;
+}
+Object.values(DATA).forEach(normalize);
 
 /* ---------- Utilitaires ---------- */
 const $ = id => document.getElementById(id);
@@ -119,13 +118,69 @@ function show(key, modId, field) {
   if (!d) return;
   currentKey = key;
   for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.key === key);
+  markLocks();
   document.title = `${d.name} — CSphere`;
   $("desc").innerHTML = `<h3 class="card-title">${d.icon} ${esc(d.name)}</h3><p>${esc(d.desc)}</p>`;
   const named = d.modules.filter(m => m.name);
   $("modules-card").hidden = !named.length;
   $("modules").innerHTML = named.map(m => `<li>${m.icon || "📚"} ${esc(m.name)}</li>`).join("");
   $("jobs").innerHTML = d.jobs.map(j => `<li>${esc(j)}</li>`).join("");
+  const locked = !!d.enc && !d.unlocked;
+  for (const id of ["module-tabs", "module-info", "section-tabs"]) $(id).hidden = locked;
+  if (locked) return showLock(key, modId, field);
   showModule(key, modId, field || currentField);
+}
+
+/* ---------- Accès par code (AES-GCM) ---------- */
+const bytes = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+const session = {
+  get: k => { try { return sessionStorage.getItem("cs:code:" + k); } catch { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem("cs:code:" + k, v); } catch {} }
+};
+function markLocks() {
+  for (const b of tabs.children) {
+    const d = DATA[b.dataset.key];
+    b.dataset.lock = d.enc && !d.unlocked ? "closed" : "open";
+  }
+}
+async function unlock(key, code) {
+  const d = DATA[key], e = d.enc;
+  code = code.trim().toUpperCase();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(e.salt), iterations: 310000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const clear = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(e.iv) }, k, bytes(e.data));
+  Object.assign(d, JSON.parse(new TextDecoder().decode(clear)));
+  normalize(d);
+  d.unlocked = true;
+  session.set(key, code);
+}
+function showLock(key, modId, field) {
+  $("content-title").textContent = `— ${DATA[key].name}`;
+  sectionPanel.innerHTML = `
+    <form class="lock">
+      <h3 class="card-title">🔒 Ressources réservées</h3>
+      <p>Saisissez le code de la spécialité ${esc(DATA[key].name)}, donné par votre enseignante.</p>
+      <div class="lock-row">
+        <input type="password" name="code" aria-label="Code d'accès" autocomplete="off" required>
+        <button type="submit">Ouvrir les ressources</button>
+      </div>
+      <p class="lock-msg" role="alert"></p>
+    </form>`;
+  const open = async code => {
+    await unlock(key, code);
+    if (currentKey === key) show(key, modId, field);
+  };
+  const form = sectionPanel.querySelector("form");
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const msg = form.querySelector(".lock-msg");
+    msg.textContent = "Vérification…";
+    try { await open(form.elements.code.value); }
+    catch { msg.textContent = "Code incorrect. Vérifiez-le puis réessayez."; }
+  });
+  const saved = session.get(key);
+  if (saved) open(saved).catch(() => {});
 }
 
 function showModule(key, modId, field) {
