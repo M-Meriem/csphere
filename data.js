@@ -1,45 +1,11 @@
 /* ============================================================
    CSphere — Données, logique et rendu
    ============================================================
-
-   GUIDE DÉVELOPPEUR : GÉRER LES MODULES D'UNE SPÉCIALITÉ
-   -------------------------------------------------------
-   Chaque spécialité contient  modules: [ ... ].
-   Chaque module est un objet que VOUS nommez librement :
-
-     { name: "Réseaux avancés",   // nom du module (onglet)
-       icon: "🌍",                // emoji (facultatif)
-       cours:      [ ... ],
-       ressources: [ ... ],
-       pratiques:  [ ... ],
-       annonces:   [ ... ] }
-
-   → AJOUTER un module : copiez un bloc { ... } dans modules.
-   → RENOMMER / SUPPRIMER / RÉORDONNER : modifiez, supprimez ou déplacez le bloc.
-   (Les onglets de modules n'apparaissent que s'il y en a 2 ou plus.)
-
-   cours / ressources / pratiques :
-     ["Titre", "chemin ou https://url", "Description", "local" | "web"]
-       local = fichier du dossier ressources/ (téléchargé)
-       web   = ouvert dans un nouvel onglet
-
-   annonces : objets, tous les champs sont facultatifs sauf text ou title :
-     { type: "test",            // info | important | urgent | test | event
-       title: "Titre",
-       date: "24-11-2026", time: "10h", place: "Salle 3",
-       text: "Message (**gras** accepté)",
-       note: "Observation complémentaire",
-       link: "https://...", linkText: "Texte du lien",
-       new: true }              // affiche le badge « Nouveau »
-
-   EXTRAS D'UN MODULE (tous facultatifs) :
-     niveau: "Débutant", duree: "6 h", prerequis: "Algorithmique",
-     objectifs: ["Savoir déployer un modèle", "..."],
-     quiz: [ { q: "Question ?", options: ["A", "B", "C"], answer: 1, explain: "Pourquoi B." } ]
-       (answer = numéro de la bonne option, en commençant à 0)
-
-   Ce fichier est le SEUL à modifier pour ajouter du contenu.
-   Ancien format (sections: [...] et modules: ["nom"]) toujours accepté.
+   ⚠️ SÉCURITÉ : ce fichier est PUBLIC. Ne mettez jamais ici
+   de mots de passe, clés API, ou données personnelles.
+   Les ressources sensibles (examens, corrigés) doivent être
+   hébergées sur un stockage privé (Google Drive, Dropbox,
+   Cloudflare Access) et référencées par URL web protégée.
    ============================================================ */
 
 const DATA = {
@@ -89,6 +55,7 @@ const DATA = {
         id: "pratiques", title: "Pratiques", icon: "🛠️", type: "files",
         items: [
           ["TP Pickle", "ressources/ds/Guide du stagiaire – TP Module 17 déployer un modèle de prédiction du prix des maisons.pdf", "TP", "local"],
+          // ⚠️ Sujet d'examen : à déplacer vers un hébergement privé
           ["Sujet test", "ressources/ds/Evaluation_Module17_Projets_DataScientist.pdf", "Sujet test", "local"],
           ["Laboratoire virtuel", "ressources/ds/labo Mme Maouche.html", "Laboratoire virtuel", "web"]
         ]
@@ -183,7 +150,7 @@ const DATA = {
         ],
         annonces: [
           { type: "test", title: "Test — Fondamentaux de la cybersécurité", date: "18-11-2026", time: "11h", text: "Distribution des thèmes." },
-          { type: "important", title: "Envoi des présentations des projets", text: "Bonjour à toutes et à tous, vous devez envoyer par e-mail **la présentation du projet**. Vérifiez que tous les documents sont complets et clairement identifiés.", note: "Un seul envoi par groupe suffit, à condition de mentionner tous les membres ayant contribué.",date:"Date limite : 9 décembre 2026", link: "mailto:maouchemeriem01@gmail.com", linkText: "maouchemeriem01@gmail.com", new: true }
+          { type: "important", title: "Envoi des présentations des projets", text: "Bonjour à toutes et à tous, vous devez envoyer par e-mail **la présentation du projet**. Vérifiez que tous les documents sont complets et clairement identifiés.", note: "Un seul envoi par groupe suffit, à condition de mentionner tous les membres ayant contribué.", date: "Date limite : 9 décembre 2026", link: "mailto:maouchemeriem01@gmail.com", linkText: "maouchemeriem01@gmail.com", new: true }
         ]
       }
     ],
@@ -202,13 +169,12 @@ const DATA = {
         id: "cours", title: "Cours", icon: "📘", type: "files",
         items: [
           ["Cours", "ressources/ia/Programmation_Procedurale_Algorithmique_C.pptx", "Cours PowerPoint", "local"],
-           ["Cours", "ressources/ia/Procedural_Programming_C_Explainer_EN.mp4", "Procedural_Programming_C_Explainer_EN", "web"],
-              ["Cours", "ressources/ia/Cours_Programmation_Procedurale_Avatar.mp4", "Cours_Programmation_Procedurale_Avatar_fr", "web"],
-                ["Cours", "ressources/ia/Cours_Algorithmes_BTS_Avatar_3m30.mp4", "Cours_Algorithmes_BTS_Avatar_3m30", "web"],
-              
+          ["Cours", "ressources/ia/Procedural_Programming_C_Explainer_EN.mp4", "Procedural_Programming_C_Explainer_EN", "web"],
+          ["Cours", "ressources/ia/Cours_Programmation_Procedurale_Avatar.mp4", "Cours_Programmation_Procedurale_Avatar_fr", "web"],
+          ["Cours", "ressources/ia/Cours_Algorithmes_BTS_Avatar_3m30.mp4", "Cours_Algorithmes_BTS_Avatar_3m30", "web"],
           ["Architecture problème somme en C", "ressources/ia/architecteur problem somme en c.png", "Architecture du problème somme en C", "web"],
           ["Architecture problème somme en C (détaillée)", "ressources/ia/architecteur problem somme en c detaille.png", "Architecture détaillée du problème somme en C", "web"],
-          ["Histoire_types_de_variables", "ressources/ia/histoire_types_de_variables.pdf", "histoire_types_de_variables", "web"],
+          ["Histoire_types_de_variables", "ressources/ia/histoire_types_de_variables.pdf", "histoire_types_de_variables", "web"]
         ]
       },
       {
@@ -216,8 +182,7 @@ const DATA = {
         items: [
           ["Guide en algorithmique et programmation en C", "ressources/ia/BTS Guide_Programmation_Procedurale_Algorithmique_C Maouche Meriem.pdf", "Guide supplémentaire", "local"],
           ["Ressources", "ressources/ia/Capture d'écran 2026-11-15 141011.png", "Plateformes et logiciels", "local"],
-          ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"],
-          
+          ["Algolabindex", "ressources/ia/index.html", "Site pour tester des algorithmes", "local"]
         ]
       },
       {
@@ -225,7 +190,7 @@ const DATA = {
         items: [
           ["Série d'exercices Algo et C", "ressources/ia/Série d'exercices Programmation procédurale en langage C.pdf", "Série d'exercices en algorithmique et C", "local"],
           ["Laboratoire virtuel", "ressources/ia/labo Mme Maouche Meriem.html", "Laboratoire virtuel", "web"],
-           ["ALgoLab", "https://byte-sized-algorithms.vercel.app/#/big-o/1", "Algo Lab", "web"],
+          ["ALgoLab", "https://byte-sized-algorithms.vercel.app/#/big-o/1", "Algo Lab", "web"]
         ]
       },
       {
@@ -248,7 +213,7 @@ const DATA = {
         items: [
           ["Formation_Formateurs_Technicien_Cloud_Slides", "ressources/cm/Formation_Formateurs_Technicien_Cloud_Slides.pptx", "Technicien_Cloud_Slides", "web"],
           ["Cahier_TP_Technicien_CloudV2", "ressources/cm/Cahier_TP_Technicien_CloudV2.pdf", "Cahier_TP_Technicien_CloudV2", "web"],
-            ["Livre interactif_Mme Maouche Meriem", "ressources/cm/Livre interactif – Formation des formateurs Cloud.html", "Livre interactif_Mme Maouche Meriem", "web"],
+          ["Livre interactif_Mme Maouche Meriem", "ressources/cm/Livre interactif – Formation des formateurs Cloud.html", "Livre interactif_Mme Maouche Meriem", "web"]
         ]
       },
       {
@@ -296,8 +261,7 @@ const DATA = {
         ]
       }
     ]
-  },
-  
+  }
 };
 
 /* E-mail affiché dans « Poser une question » */

@@ -1,7 +1,24 @@
 /* ============================================================
-   CSphere — Logique et rendu (ne PAS modifier pour ajouter du contenu :
-   tout le contenu se gère dans data.js)
+   CSphere — Logique et rendu
    ============================================================ */
+
+/* ---------- Sécurité : validation des chemins locaux ---------- */
+function safeLocal(url) {
+  if (typeof url !== "string") return false;
+  if (url.includes("..")) return false;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url)) return false;
+  if (/^[\\/]/.test(url)) return false;
+  return true;
+}
+
+function safeHref(url, type) {
+  if (type === "local") {
+    if (!safeLocal(url)) return "#";
+    return encodePath(url);
+  }
+  if (/^(https?:|mailto:)/i.test(url)) return url;
+  return "#";
+}
 
 /* ---------- Normalisation (accepte l'ancien format) ---------- */
 const FIELDS = [
@@ -30,7 +47,12 @@ const toNews = n => {
     for (const s of d.sections || []) if (!mods[0][s.id]) mods[0][s.id] = s.items;
     mods.forEach((m, i) => {
       m.id = `${i}-${slug(m.name)}`;
-      FIELDS.forEach(f => m[f.key] = m[f.key] || []);
+      FIELDS.forEach(f => {
+        m[f.key] = m[f.key] || [];
+        if (FILE_KEYS.includes(f.key)) {
+          m[f.key] = m[f.key].filter(r => Array.isArray(r) && r.length >= 4 && typeof r[1] === "string");
+        }
+      });
       m.annonces = m.annonces.map(toNews);
     });
     d.modules = mods;
@@ -132,7 +154,7 @@ function showModule(key, modId, field) {
   syncURL();
 }
 
-/* ---------- Fiche du module : objectifs, progression, collaboration ---------- */
+/* ---------- Fiche du module ---------- */
 function renderInfo(key, mod) {
   const d = DATA[key], p = progress(key, mod), title = mod.name || d.name;
   const chips = [mod.niveau && `🎯 ${mod.niveau}`, mod.duree && `⏱️ ${mod.duree}`, mod.prerequis && `🔑 Prérequis : ${mod.prerequis}`]
@@ -163,9 +185,12 @@ $("module-info").addEventListener("click", async e => {
 
 /* ---------- Fichiers / liens + suivi ---------- */
 function resItem([titre, url, desc, type], field, mod) {
-  const local = type === "local", id = rid(currentKey, mod, field, url);
-  const href = isWeb(url) ? url : encodePath(url);
-  const attrs = local ? `download="${esc(url.split("/").pop())}"` : `target="_blank" rel="noopener noreferrer"`;
+  const local = type === "local";
+  const id = rid(currentKey, mod, field, url);
+  const href = safeHref(url, type);
+  const attrs = local
+    ? `download="${esc(url.split("/").pop())}"`
+    : `target="_blank" rel="noopener noreferrer"`;
   return `
     <div class="res-item ${local ? "local" : "web"}">
       <a href="${href}" ${attrs}>${fileIcon(url)} ${esc(titre)} <span class="ext">${local ? "⬇" : "↗"}</span></a>
@@ -173,6 +198,7 @@ function resItem([titre, url, desc, type], field, mod) {
         <label class="done-lbl"><input type="checkbox" data-done="${esc(id)}" ${done.has(id) ? "checked" : ""}> Terminé</label></p>
     </div>`;
 }
+
 sectionPanel.addEventListener("change", e => {
   const c = e.target.closest("input[data-done]");
   if (!c) return;
@@ -208,7 +234,7 @@ const renderNews = items => `<div class="news-feed">${items.map(newsItem).join("
 const quizKey = () => `cs:quiz:${currentKey}|${currentMod}`;
 function renderQuiz(items) {
   const best = store.get(quizKey(), null);
-  return `<p class="muted">${best !== null ? `Meilleur score : ${best}/${items.length}` : "Répondez, la correction est immédiate."}</p>
+  return `<p class="muted">${best !== null ? `Meilleur score local : ${best}/${items.length} (non certifié)` : "Répondez, la correction est immédiate."}</p>
     ${items.map((q, i) => `
       <div class="quiz-q" data-i="${i}">
         <p><strong>${i + 1}. ${fmt(q.q)}</strong></p>
@@ -217,6 +243,7 @@ function renderQuiz(items) {
       </div>`).join("")}
     <div class="quiz-score" id="quiz-score" hidden></div>`;
 }
+
 sectionPanel.addEventListener("click", e => {
   const retry = e.target.closest("[data-act=retry]");
   if (retry) return showModule(currentKey, currentMod, "quiz");
@@ -265,7 +292,7 @@ results.addEventListener("click", e => {
   $("contenu").scrollIntoView({ behavior: "smooth" });
 });
 
-/* ---------- Démarrage (lit ?s=…&m=…&f=… pour les liens partagés) ---------- */
+/* ---------- Démarrage ---------- */
 const qs = new URLSearchParams(location.search);
 show(DATA[qs.get("s")] ? qs.get("s") : Object.keys(DATA)[0], qs.get("m"), qs.get("f"));
 

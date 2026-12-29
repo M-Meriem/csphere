@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f5fbf">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- Sécurité : CSP via meta (GitHub Pages ne lit pas _headers) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self';">
+
 <title>CSphere</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="style.css">
@@ -26,8 +31,7 @@
 
 <header class="site-header">
   <div class="logo" id="logo">
-    <img id="logo-img" src="logo.png" alt="Logo CSphere"
-         onerror="this.style.display='none'; this.parentElement.textContent='💻';">
+    <img id="logo-img" src="logo.png" alt="Logo CSphere">
   </div>
   <div class="header-text">
     <h1>CSphere | L'informatique, le savoir et le partage</h1>
@@ -122,7 +126,7 @@
     <details class="card harfa" id="harfa-list">
       <summary>🛠️ Voir les skills et leurs ressources</summary>
       <ul>
-         <li><strong>La création d'un logo sur Canva</strong><a href="ressources\hd\tutoriel_logo_canva_mme_maouche_meriem.mp4" target="_blank" rel="noopener noreferrer">Logo</a></li>
+        <li><strong>La création d'un logo sur Canva</strong><a href="ressources/hd/tutoriel_logo_canva_mme_maouche_meriem.mp4" target="_blank" rel="noopener noreferrer">Logo</a></li>
         <li><strong>Développement web</strong><a href="https://developer.mozilla.org/fr/docs/Web" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
         <li><strong>Programmation Python</strong><a href="https://docs.python.org/fr/3/tutorial/" target="_blank" rel="noopener noreferrer">Tutoriel officiel Python</a></li>
         <li><strong>Bases de données SQL</strong><a href="https://sql.sh/" target="_blank" rel="noopener noreferrer">SQL.sh</a></li>
@@ -167,47 +171,6 @@
 </footer>
 <script src="data.js"></script>
 <script src="script.js"></script>
-<script>
-// Lance la vidéo dès l'entrée dans la page
-(function () {
-  var v = document.getElementById('intro-video');
-  var b = document.getElementById('unmute-btn');
-  if (!v) return;
-
-  function unmute() {
-    v.muted = false;
-    v.volume = 1;
-    if (v.paused) { v.play().catch(function () {}); }
-    b.hidden = true;
-    ['pointerdown', 'keydown', 'touchend'].forEach(function (e) {
-      document.removeEventListener(e, unmute);
-    });
-  }
-
-  // 1) essai avec le son
-  v.muted = false;
-  var p = v.play();
-  if (p && p.catch) {
-    p.catch(function () {
-      // 2) le navigateur bloque le son : lecture sans son + bouton
-      v.muted = true;
-      v.play().catch(function () {});
-      b.hidden = false;
-      ['pointerdown', 'keydown', 'touchend'].forEach(function (e) {
-        document.addEventListener(e, unmute, { once: true });
-      });
-    });
-  }
-  b.addEventListener('click', unmute);
-})();
-</script>
-<script>
-// Ouvre la liste Harfa Digital depuis le menu
-(function () {
-  var d = document.getElementById('harfa-list');
-  document.querySelector('.site-nav a[href="#harfa"]').addEventListener('click', function () { d.open = true; });
-  if (location.hash === '#harfa') d.open = true;
-})();
-</script>
+<script src="inline.js"></script>
 </body>
 </html>
